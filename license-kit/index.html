@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lemon Squeezy License API Replacement | SaneApps License Kit</title>
+    <meta name="description" content="Lemon Squeezy shuts down 31 March 2027 and license keys do not move to Stripe. Run a license server that answers like its License API. $79 once.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="theme-color" content="#08080c">
+    <link rel="canonical" href="https://saneapps.com/license-kit/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SaneApps">
+    <meta property="og:title" content="Lemon Squeezy License API Replacement | SaneApps License Kit">
+    <meta property="og:description" content="Lemon Squeezy shuts down 31 March 2027 and license keys do not move to Stripe. Run a license server that answers like its License API. $79 once.">
+    <meta property="og:url" content="https://saneapps.com/license-kit/">
+    <meta property="og:image" content="https://saneapps.com/license-kit/og-image.png?v=20261207">
+    <meta property="og:image:secure_url" content="https://saneapps.com/license-kit/og-image.png?v=20261207">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SaneApps License Kit: keep your Lemon Squeezy license keys working">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://saneapps.com/license-kit/">
+    <meta name="twitter:title" content="Lemon Squeezy License API Replacement | SaneApps License Kit">
+    <meta name="twitter:description" content="Lemon Squeezy shuts down 31 March 2027 and license keys do not move to Stripe. Run a license server that answers like its License API. $79 once.">
+    <meta name="twitter:image" content="https://saneapps.com/license-kit/og-image.png?v=20261207">
+    <meta name="twitter:image:alt" content="SaneApps License Kit: keep your Lemon Squeezy license keys working">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://saneapps.com/license-kit/",
+          "url": "https://saneapps.com/license-kit/",
+          "name": "Lemon Squeezy License API Replacement | SaneApps License Kit",
+          "description": "Lemon Squeezy shuts down 31 March 2027 and license keys do not move to Stripe. Run a license server that answers like its License API. $79 once.",
+          "inLanguage": "en",
+          "isPartOf": { "@type": "WebSite", "name": "SaneApps", "url": "https://saneapps.com/" }
+        },
+        {
+          "@type": "Product",
+          "name": "SaneApps License Kit",
+          "description": "A self-hosted license key server that answers like the Lemon Squeezy License API (validate, activate, deactivate), imports existing Lemon Squeezy license keys and activations, and issues new keys on a paid Stripe checkout. Runs on your own Cloudflare account.",
+          "url": "https://saneapps.com/license-kit/",
+          "image": "https://saneapps.com/license-kit/og-image.png?v=20261207",
+          "category": "Developer tools",
+          "brand": { "@type": "Organization", "name": "SaneApps", "url": "https://saneapps.com" },
+          "offers": {
+            "@type": "Offer",
+            "price": "79.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://saneapps.com/license-kit/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Will the Lemon Squeezy License API keep working after 31 March 2027?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. Lemon Squeezy's digital fulfillment guide says that after March 31, 2027, license keys, files and links hosted on Lemon Squeezy will become inaccessible, and it names the License API among them. Stripe Managed Payments does not deliver license keys." }
+            },
+            {
+              "@type": "Question",
+              "name": "Do my customers need new license keys?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. The import keeps every key's exact text, its id numbers, its activation limit, its expiry date and its existing activations. An app that stored an activation id keeps using it." }
+            },
+            {
+              "@type": "Question",
+              "name": "What do I have to change in my app?",
+              "acceptedAnswer": { "@type": "Answer", "text": "One web address. Replace https://api.lemonsqueezy.com with your own server's address. The three paths (validate, activate, deactivate) and every reply stay the same." }
+            },
+            {
+              "@type": "Question",
+              "name": "Where is my customers' data kept?",
+              "acceptedAnswer": { "@type": "Answer", "text": "In a database in your own Cloudflare account. SaneApps never receives your keys or your customers' names or emails." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it handle subscriptions?",
+              "acceptedAnswer": { "@type": "Answer", "text": "License Kit is made for apps sold with a one-time purchase. Keys that belonged to a Lemon Squeezy subscription still come across with their expiry date and keep working until that date." }
+            },
+            {
+              "@type": "Question",
+              "name": "Lemon Squeezy's guide has a prompt for building this with an AI coding agent. Why buy a kit?",
+              "acceptedAnswer": { "@type": "Answer", "text": "That prompt is a starting point: an AI agent writes the code, and Lemon Squeezy tells you to review and test it yourself before real customers use it. License Kit is the finished article. It has already been compared with the live service reply by reply, 506 of 506 identical, and it comes with the tool that runs the same comparison on your own keys. You skip the build, the review and the guesswork." }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I have to use Stripe?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Not for existing keys. To issue new keys the server listens for a paid Stripe checkout, or you issue a key yourself with one web call from any payment system." }
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "SaneApps", "item": "https://saneapps.com/" },
+            { "@type": "ListItem", "position": 2, "name": "License Kit", "item": "https://saneapps.com/license-kit/" }
+          ]
+        }
+      ]
+    }
+    </script>
+    <style>
+        @view-transition { navigation: auto; }
+        :root {
+            --bg: #08080c; --ink: #ffffff; --accent: #5CE8FF; --accent-deep: #0DA3C7; --green: #34d399; --danger: #ff4d5e;
+            --line: rgba(255, 255, 255, 0.14); --line-soft: rgba(255, 255, 255, 0.08); --panel: rgba(16, 20, 32, 0.72);
+            --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+        body { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; min-height: 100vh; overflow-x: hidden; }
+        a { color: var(--accent); }
+        button { font-family: inherit; color: inherit; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+        code { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }
+        .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+        /* A slow, living sky behind everything */
+        .sky { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, #0d1525 0%, var(--bg) 62%); }
+        .sky i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; will-change: transform; }
+        .sky i:nth-child(1) { width: 52vw; height: 52vw; left: -12vw; top: -18vw; background: #0DA3C7; animation: drift-a 26s ease-in-out infinite alternate; }
+        .sky i:nth-child(2) { width: 44vw; height: 44vw; right: -14vw; top: 8vw; background: #1f6fd6; opacity: 0.34; animation: drift-b 32s ease-in-out infinite alternate; }
+        .sky i:nth-child(3) { width: 38vw; height: 38vw; left: 28vw; top: 46vw; background: #1fbf8f; opacity: 0.2; animation: drift-c 38s ease-in-out infinite alternate; }
+        .grain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5; background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(to bottom, #000 0%, transparent 85%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%); }
+        @keyframes drift-a { to { transform: translate(14vw, 10vw) scale(1.15); } }
+        @keyframes drift-b { to { transform: translate(-12vw, 14vw) scale(0.9); } }
+        @keyframes drift-c { to { transform: translate(10vw, -12vw) scale(1.2); } }
+
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 14px 0; background: rgba(8, 8, 12, 0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--line-soft); }
+        .bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.3rem; }
+        .logo img { width: 38px; height: 38px; border-radius: 50%; }
+        .logo small { font-weight: 500; font-size: 0.95rem; padding-left: 12px; border-left: 1px solid var(--line); }
+        nav { display: flex; align-items: center; gap: 26px; }
+        nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; position: relative; }
+        nav a:not(.pill)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+        nav a:not(.pill):hover::after { transform: scaleX(1); }
+        .pill { background: var(--accent); color: #031014; font-weight: 800; padding: 9px 16px; border-radius: 999px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .pill:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(92, 232, 255, 0.35); }
+
+        /* Hero: one composition, edge to edge */
+        .hero { position: relative; padding: 116px 0 72px; --mx: 50%; --my: 30%; }
+        .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px circle at var(--mx) var(--my), rgba(92, 232, 255, 0.13), transparent 60%); transition: opacity 0.3s; }
+        .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+        .chip { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; background: rgba(255, 255, 255, 0.05); margin-bottom: 22px; }
+        .chip b { color: var(--accent); font-variant-numeric: tabular-nums; }
+        .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(92, 232, 255, 0.7); animation: pulse 2.2s infinite; }
+        @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(92, 232, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(92, 232, 255, 0); } }
+        h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(2.6rem, 5vw, 4.1rem); line-height: 1.05; margin-bottom: 22px; }
+        h1 em { color: var(--accent); font-style: italic; position: relative; white-space: nowrap; }
+        .lead { font-size: 1.2rem; max-width: 540px; margin-bottom: 28px; }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 14px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 12px; font-weight: 800; font-size: 1.02rem; text-decoration: none; border: 0; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+        .btn-main { background: var(--accent); color: #031014; box-shadow: 0 12px 36px rgba(92, 232, 255, 0.28); }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(92, 232, 255, 0.42); }
+        .btn-main span { background: rgba(3, 16, 20, 0.14); padding: 3px 10px; border-radius: 999px; }
+        .btn-ghost { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--ink); }
+        .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-3px); }
+        .small { font-size: 0.92rem; }
+
+        /* The demo: a little app window you can play with */
+        .app { position: relative; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(92, 232, 255, 0.06) inset; transform: perspective(1400px) rotateY(-5deg) rotateX(2deg); transition: transform 0.5s ease; }
+        .app:hover, .app:focus-within { transform: perspective(1400px) rotateY(0) rotateX(0); }
+        .app-top { display: flex; align-items: center; gap: 8px; padding: 13px 16px; border-bottom: 1px solid var(--line-soft); font-size: 0.86rem; }
+        .app-top i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); }
+        .app-top span { margin-left: 8px; font-weight: 600; }
+        .app-body { padding: 16px 18px; display: grid; gap: 12px; }
+        .row-label { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 7px; font-weight: 700; }
+        .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line-soft); position: relative; }
+        .seg button { position: relative; z-index: 1; min-height: 42px; border: 0; background: none; border-radius: 9px; cursor: pointer; font-size: 0.86rem; font-weight: 600; padding: 4px 8px; transition: color 0.2s; }
+        .seg button[aria-pressed="true"] { color: #031014; }
+        .seg::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px); border-radius: 9px; background: var(--accent); transition: transform 0.32s cubic-bezier(0.3, 1.4, 0.5, 1); }
+        .seg[data-on="1"]::before { transform: translateX(calc(100% + 4px)); }
+        .seg.mono button { font-family: var(--mono); font-size: 0.8rem; }
+        .wire { position: relative; height: 34px; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; font-weight: 700; }
+        .wire::before { content: ''; position: absolute; left: 74px; right: 96px; top: 50%; border-top: 2px dashed rgba(255, 255, 255, 0.3); }
+        .wire b { position: absolute; left: 74px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px var(--accent); opacity: 0; }
+        .wire.go b { animation: fly 0.7s ease-in-out forwards; }
+        .wire.back b { animation: fly-back 0.6s ease-in-out forwards; }
+        .wire.dead b { animation: fly-dead 0.8s ease-in forwards; background: var(--danger); box-shadow: 0 0 16px var(--danger); }
+        @keyframes fly { 0% { opacity: 1; left: 74px; } 100% { opacity: 1; left: calc(100% - 108px); } }
+        @keyframes fly-back { 0% { opacity: 1; left: calc(100% - 108px); } 100% { opacity: 0; left: 74px; } }
+        @keyframes fly-dead { 0% { opacity: 1; left: 74px; } 70% { opacity: 1; left: calc(100% - 150px); } 100% { opacity: 0; left: calc(100% - 150px); transform: translateY(16px); } }
+        .wire .end { display: inline-flex; align-items: center; gap: 6px; position: relative; z-index: 1; }
+        .wire .end svg { width: 20px; height: 20px; }
+        .wire .srv.off { color: var(--danger); text-decoration: line-through; }
+        .screen { border-radius: 12px; background: #06080f; border: 1px solid var(--line-soft); padding: 14px 16px; min-height: 270px; font-family: var(--mono); font-size: 0.78rem; line-height: 1.6; white-space: pre-wrap; overflow: hidden; }
+        .screen .k { color: var(--accent); } .screen .ok { color: var(--green); } .screen .bad { color: var(--danger); }
+        .caret::after { content: '▋'; color: var(--accent); animation: blink 0.9s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .verdict { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.04); font-weight: 600; min-height: 56px; transition: border-color 0.3s, background 0.3s; }
+        .verdict.good { border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.1); }
+        .verdict.fail { border-color: rgba(255, 77, 94, 0.6); background: rgba(255, 77, 94, 0.1); }
+        .verdict svg { width: 26px; height: 26px; flex: none; transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+        .verdict.good svg { transform: rotate(90deg); color: var(--green); }
+        .verdict.fail svg { color: var(--danger); animation: shake 0.4s; }
+        @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+        .app-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .hint { font-size: 0.9rem; font-weight: 600; }
+        .hint b { color: var(--accent); }
+        .again { min-height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.07); cursor: pointer; font-weight: 700; white-space: nowrap; transition: background 0.2s, transform 0.2s; }
+        .again:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
+
+        section { padding: 76px 0; position: relative; }
+        h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.12; margin-bottom: 16px; max-width: 820px; }
+        h3 { font-size: 1.14rem; margin-bottom: 6px; }
+        .sub { font-size: 1.1rem; max-width: 720px; margin-bottom: 30px; }
+        .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.82rem; margin-bottom: 12px; }
+
+        .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 8px 0 26px; }
+        figure blockquote { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.3rem, 2.3vw, 1.75rem); line-height: 1.3; padding-left: 22px; border-left: 3px solid var(--accent); }
+        figcaption { margin: 12px 0 0 25px; font-size: 0.9rem; }
+
+        .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+        .path { padding: 26px 26px 26px 0; border-right: 1px solid var(--line-soft); transition: background 0.3s; }
+        .path + .path { padding-left: 26px; }
+        .path:last-child { border-right: 0; background: linear-gradient(180deg, rgba(92, 232, 255, 0.1), transparent 80%); border-top: 3px solid var(--accent); margin-top: -2px; }
+        .path p { font-size: 0.98rem; }
+        .path .tag { display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+        .path:last-child .tag { color: var(--accent); }
+
+        /* Steps: a terminal you can click through */
+        .steps { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 34px; align-items: start; }
+        .step-list { display: grid; gap: 8px; }
+        .step-list button { text-align: left; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; padding: 16px; border-radius: 14px; border: 1px solid transparent; background: none; cursor: pointer; transition: background 0.25s, border-color 0.25s, transform 0.25s; }
+        .step-list button:hover { background: rgba(255, 255, 255, 0.05); transform: translateX(4px); }
+        .step-list button[aria-selected="true"] { background: rgba(92, 232, 255, 0.1); border-color: rgba(92, 232, 255, 0.45); }
+        .step-list .n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; border: 2px solid var(--line); transition: all 0.25s; }
+        .step-list button[aria-selected="true"] .n { background: var(--accent); border-color: var(--accent); color: #031014; }
+        .step-list strong { display: block; font-size: 1.08rem; }
+        .step-list span.d { font-size: 0.95rem; }
+        .term { border-radius: 16px; border: 1px solid var(--line); background: #06080f; overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); position: sticky; top: 100px; }
+        .term pre { padding: 18px 20px; min-height: 290px; font-family: var(--mono); font-size: 0.84rem; line-height: 1.65; white-space: pre-wrap; }
+        .term .p { color: var(--accent); } .term .ok { color: var(--green); } .term .del { color: var(--danger); }
+
+        /* Proof: 506 lights */
+        .proof { border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 24px; padding: 38px; background: linear-gradient(160deg, rgba(52, 211, 153, 0.1), rgba(16, 20, 32, 0.7) 55%); }
+        .proof-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+        .big { font-size: clamp(3.4rem, 8vw, 6rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+        .big small { font-size: 0.42em; font-weight: 700; }
+        .tally { display: grid; gap: 6px; margin: 18px 0 22px; }
+        .tally div { display: flex; align-items: center; gap: 10px; }
+        .dot-key { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+        .lights { display: grid; grid-template-columns: repeat(auto-fill, minmax(14px, 1fr)); gap: 5px; }
+        .lights i { aspect-ratio: 1; border-radius: 3px; background: rgba(255, 255, 255, 0.1); transition: background 0.3s, transform 0.3s, box-shadow 0.3s; }
+        .lights i.on { background: var(--accent); }
+        .lights i.on.x { background: #ffffff; }
+        .lights i.on.a { background: var(--green); }
+        .lights i.on:hover { transform: scale(1.7); box-shadow: 0 0 14px currentColor; }
+        .lights i.pop { transform: scale(1.5); }
+        .tip { margin-top: 14px; min-height: 1.6em; font-family: var(--mono); font-size: 0.84rem; }
+        .fine { font-size: 0.9rem; margin-top: 22px; }
+
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+        ul.tick, ul.plain { list-style: none; display: grid; gap: 14px; }
+        ul.tick li, ul.plain li { padding-left: 34px; position: relative; }
+        ul.tick li::before { content: ''; position: absolute; left: 0; top: 0.28em; width: 20px; height: 20px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23031014' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover; }
+        ul.plain li::before { content: ''; position: absolute; left: 4px; top: 0.72em; width: 12px; height: 2px; background: var(--ink); }
+
+        .promise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 26px; }
+        .promise div { padding: 28px 26px; border-right: 1px solid var(--line-soft); transition: background 0.3s, transform 0.3s; }
+        .promise div:last-child { border-right: 0; }
+        .promise div:hover { background: rgba(92, 232, 255, 0.07); transform: translateY(-4px); }
+        .promise svg { width: 34px; height: 34px; color: var(--accent); margin-bottom: 12px; }
+        .verse { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.2rem; max-width: 720px; margin-top: 30px; }
+
+        .note { display: grid; grid-template-columns: 96px 1fr; gap: 26px; align-items: start; max-width: 860px; }
+        .note img { width: 96px; height: 96px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line), 0 0 44px rgba(92, 232, 255, 0.3); }
+        .note p { font-size: 1.14rem; margin-bottom: 12px; }
+        .sign { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.5rem; color: var(--accent); }
+
+        .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+        th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+        tr:last-child th, tr:last-child td { border-bottom: 0; }
+        tbody tr { transition: background 0.2s; } tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+
+        details { border-bottom: 1px solid var(--line); }
+        summary { cursor: pointer; font-weight: 700; font-size: 1.08rem; padding: 20px 44px 20px 0; list-style: none; position: relative; transition: color 0.2s; }
+        summary::-webkit-details-marker { display: none; }
+        summary:hover { color: var(--accent); }
+        summary::after { content: ''; position: absolute; right: 8px; top: 50%; width: 12px; height: 12px; margin-top: -9px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform 0.3s; }
+        details[open] summary::after { transform: rotate(225deg); margin-top: -3px; }
+        details p { padding: 0 0 22px; max-width: 800px; }
+        details[open] p { animation: rise 0.35s ease; }
+        @keyframes rise { from { opacity: 0; transform: translateY(-6px); } }
+
+        .final { text-align: center; padding: 64px 24px; border-radius: 28px; border: 1px solid rgba(92, 232, 255, 0.35); background: radial-gradient(90% 140% at 50% 0%, rgba(92, 232, 255, 0.2), rgba(16, 20, 32, 0.6) 60%); overflow: hidden; position: relative; }
+        .final h2 { margin: 0 auto 12px; }
+        .final .sub { margin: 0 auto 26px; }
+        footer { border-top: 1px solid var(--line-soft); padding: 40px 0 56px; text-align: center; font-size: 0.92rem; }
+        footer p + p { margin-top: 8px; }
+
+        /* Things rise into place as you reach them (only when scripts run, so nothing is ever hidden without them) */
+        .js .rv { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: var(--d, 0s); }
+        .js .rv.in { opacity: 1; transform: none; }
+
+
+        /* The story: numbered parts and a reading line under the header */
+        .part { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: var(--accent); color: #031014; font-size: 0.86rem; letter-spacing: 0; }
+        .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+
+        /* What people say: a slow row that pauses when you point at it */
+        .voices { overflow: hidden; padding: 6px 0 4px; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+        .voices-track { display: flex; gap: 18px; width: max-content; animation: voices 70s linear infinite; }
+        .voices:hover .voices-track, .voices:focus-within .voices-track { animation-play-state: paused; }
+        @keyframes voices { to { transform: translateX(calc(-50% - 9px)); } }
+        .voice { flex: none; width: min(340px, 78vw); padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: transform 0.3s, border-color 0.3s; }
+        .voice:hover { transform: translateY(-5px); border-color: rgba(92, 232, 255, 0.5); }
+        .voice blockquote { font-family: 'Playfair Display', Georgia, serif; font-size: 1.16rem; line-height: 1.4; padding: 0; border: 0; }
+        .voice figcaption { margin: 0; font-size: 0.92rem; }
+        .voice figcaption strong { color: var(--accent); }
+
+        @media (max-width: 640px) {
+            .table-wrap { border: 0; border-radius: 0; overflow: visible; }
+            .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap th, .table-wrap td { display: block; width: 100%; }
+            .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            .table-wrap tr { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; background: rgba(16, 20, 32, 0.6); }
+            .table-wrap th, .table-wrap td { padding: 0; border: 0; }
+            .table-wrap th { font-size: 1.05rem; margin-bottom: 12px; }
+            .table-wrap td { position: relative; padding: 8px 0 0 128px; }
+            .table-wrap td::before { content: attr(data-label); position: absolute; left: 0; top: 11px; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; }
+            .table-wrap td[data-label="License Kit"]::before { color: var(--accent); }
+        }
+        @media (max-width: 940px) {
+            nav a:not(.pill) { display: none; }
+            .hero { padding-top: 118px; }
+            .hero-grid, .steps, .proof-grid, .two, .quotes { grid-template-columns: 1fr; }
+            .app { transform: none; }
+            .paths, .promise { grid-template-columns: 1fr; }
+            .path, .path + .path { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line-soft); }
+            .path:last-child { padding: 22px 16px; margin-top: 0; }
+            .promise div { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+            .term { position: static; }
+            .proof { padding: 26px 20px; }
+            .note { grid-template-columns: 1fr; }
+            section { padding: 56px 0; }
+        }
+        @media (max-width: 520px) {
+            .logo small { display: none; }
+            .seg.mono button { font-size: 0.68rem; }
+            .screen { font-size: 0.74rem; min-height: 256px; }
+            .wire::before { left: 64px; right: 84px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .js .rv { opacity: 1; transform: none; }
+            .app { transform: none; }
+            .voices { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+            .voices-track [aria-hidden] { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header>
+        <div class="wrap bar">
+            <a href="/" class="logo">
+                <img src="/logo.png" alt="SaneApps" width="38" height="38">
+                SaneApps <small>License Kit</small>
+            </a>
+            <nav aria-label="Main">
+                <a href="#problem">The story</a>
+                <a href="#tested">The proof</a>
+                <a href="#how">How it works</a>
+                <a href="#faq">Questions</a>
+                <a href="https://github.com/sane-apps">GitHub</a>
+                <a class="pill" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-nav">Get the kit</a>
+            </nav>
+        </div>
+        <div class="progress" id="progress" aria-hidden="true"></div>
+    </header>
+
+    <main>
+        <section class="hero" id="top" aria-labelledby="headline">
+            <div class="wrap hero-grid">
+                <div>
+                    <p class="chip rv"><span class="pulse" aria-hidden="true"></span><span>Lemon Squeezy switches off <b id="countdown">on 31 March 2027</b></span></p>
+                    <h1 id="headline" class="rv" style="--d: 0.08s">Bring <em>Sanity</em> to your License Keys</h1>
+                    <p class="lead rv" style="--d: 0.16s">I sell Mac apps through Lemon Squeezy. It closes on 31 March 2027, and my 501 license keys weren't coming along to Stripe. So I built a small server that answers exactly like Lemon Squeezy's License API. Now it's a kit you can run too: change one address in your app, and your customers keep the keys they already have.</p>
+                    <div class="cta-row rv" style="--d: 0.24s">
+                        <a class="btn btn-main" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-hero">Get the kit <span>$79</span></a>
+                        <a class="btn btn-ghost" href="#how">See how it works</a>
+                    </div>
+                    <p class="small rv" style="--d: 0.3s">Pay once. Full source code. Your key and the download arrive by email within a minute.</p>
+                </div>
+
+                <div class="app rv" style="--d: 0.2s" id="demo" role="group" aria-label="Try it: a pretend app checking a license key">
+                    <div class="app-top"><i></i><i></i><i></i><span>Your app &middot; license check</span></div>
+                    <div class="app-body">
+                        <div>
+                            <p class="row-label" id="l-server">Your app asks</p>
+                            <div class="seg mono" id="seg-server" data-on="0" role="group" aria-labelledby="l-server">
+                                <button type="button" data-v="ls" aria-pressed="true">api.lemonsqueezy.com</button>
+                                <button type="button" data-v="own" aria-pressed="false">license.yourdomain.com</button>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="row-label" id="l-when">The date is</p>
+                            <div class="seg" id="seg-when" data-on="0" role="group" aria-labelledby="l-when">
+                                <button type="button" data-v="now" aria-pressed="true">Today</button>
+                                <button type="button" data-v="after" aria-pressed="false">1 April 2027</button>
+                            </div>
+                        </div>
+                        <div class="wire" id="wire" aria-hidden="true">
+                            <span class="end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Your app</span>
+                            <b></b>
+                            <span class="end srv" id="srv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span id="srv-name">Lemon Squeezy</span></span>
+                        </div>
+                        <div class="screen" id="screen" aria-live="polite">POST /v1/licenses/validate
+Host: <span class="k">api.lemonsqueezy.com</span>
+
+HTTP 200
+{
+  "valid": <span class="ok">true</span>,
+  "error": null,
+  "license_key": { "status": "active",
+    "activation_usage": 1, ... },
+  "meta": { "store_id": 777, ... }
+}</div>
+                        <div class="verdict good" id="verdict">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v4M20 12v3"/></svg>
+                            <span id="verdict-text">Key is valid. Your customer stays unlocked.</span>
+                        </div>
+                        <div class="app-foot">
+                            <p class="hint" id="hint">Go on, flip the switches.</p>
+                            <button type="button" class="again" id="again">Check the key again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="problem">
+            <div class="wrap">
+                <p class="eyebrow rv"><span class="part">1</span> My problem</p>
+                <h2 id="problem" class="rv">The move to Stripe left my license keys behind</h2>
+                <p class="sub rv">When the shutdown was announced, there were 501 of my license keys in customers' hands and nothing in the move to Stripe that would keep them working. Lemon Squeezy's migration tool moves your products and customers. It does not move license keys, and Stripe does not check them. Lemon Squeezy says so itself:</p>
+                <div class="quotes">
+                    <figure class="rv"><blockquote>"Managed Payments does not deliver files, links, or license keys."</blockquote><figcaption>Lemon Squeezy, <a href="https://docs.lemonsqueezy.com/migration/digital-fulfillment" rel="noopener">digital fulfillment guide</a>, read 7 December 2026</figcaption></figure>
+                    <figure class="rv" style="--d: 0.12s"><blockquote>"After that date, license keys, files, and links hosted on Lemon Squeezy will become inaccessible."</blockquote><figcaption>The same guide, about March 31, 2027. It names the License API among them.</figcaption></figure>
+                </div>
+                <p class="sub rv">If you sell with license keys there, it is your problem too. An app that asks <code>api.lemonsqueezy.com/v1/licenses/validate</code> whether a key is good needs somewhere else to ask, and an update that points there. Customers install updates slowly, so the earlier that update ships, the fewer people ever notice. <a href="/license-kit/lemon-squeezy-license-keys-after-shutdown">The full story, dates and reply formats</a>.</p>
+            </div>
+        </section>
+
+        <section aria-labelledby="options">
+            <div class="wrap">
+                <p class="eyebrow rv"><span class="part">2</span> The choices</p>
+                <h2 id="options" class="rv">Three ways to keep keys working</h2>
+                <div class="paths">
+                    <div class="path rv"><span class="tag">Build it</span><h3>Write your own server</h3><p>Lemon Squeezy's guide lists what it must do and includes a long prompt for an AI coding agent, covering subscriptions, file delivery and a customer portal too. It also tells you to review and test what the agent writes before real customers depend on it.</p></div>
+                    <div class="path rv" style="--d: 0.1s"><span class="tag">Rent it</span><h3>Use a licensing service</h3><p>Someone else issues and checks your keys for a monthly fee. Your app's license code is rewritten for their system, and your customers' records live on their servers.</p></div>
+                    <div class="path rv" style="--d: 0.2s"><span class="tag">License Kit</span><h3>Run the finished one</h3><p>The license-key part, finished and proven against the live service. It lives in your own Cloudflare account, you pay once, and your app changes one address. Made for apps sold with a one-time purchase: <a href="#not">see exactly what's inside</a>.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tested" aria-labelledby="tested-title">
+            <div class="wrap">
+                <div class="proof rv">
+                    <div class="proof-grid">
+                        <div>
+                            <p class="eyebrow"><span class="part">3</span> What I built</p>
+                            <h2 id="tested-title">So I built my own, and tested it key by key</h2>
+                            <p class="big" aria-label="506 of 506 replies identical"><span id="count">506</span><small> of 506</small></p>
+                            <p><strong>live replies identical.</strong> I loaded my own store's keys into the kit and compared every reply with Lemon Squeezy's live License API: status code and every field.</p>
+                            <div class="tally">
+                                <div><span class="dot-key" style="background: var(--accent)"></span>493 valid keys, accepted the same way</div>
+                                <div><span class="dot-key" style="background: #fff"></span>8 expired keys, refused the same way</div>
+                                <div><span class="dot-key" style="background: var(--green)"></span>5 keys asked again with their activation</div>
+                            </div>
+                            <button type="button" class="again" id="replay">Watch the comparison run</button>
+                        </div>
+                        <div>
+                            <div class="lights" id="lights" aria-hidden="true"></div>
+                            <p class="tip" id="tip">Each square is one real question I asked both servers. Point at one.</p>
+                        </div>
+                    </div>
+                    <p class="fine">Checked on 7 December 2026. A replay of 27 recorded replies, including a real activate and deactivate, matched 27 of 27. 32 automated tests come with the kit, and you run the same comparison on your own keys before you switch.</p>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="does">
+            <div class="wrap two">
+                <div class="rv">
+                    <p class="eyebrow">What it does</p>
+                    <h2 id="does">The whole job, and nothing extra</h2>
+                    <ul class="tick">
+                        <li><strong>Keeps existing keys working.</strong> Imported keys answer with the same store, product, variant, order and customer numbers as before.</li>
+                        <li><strong>Issues new keys.</strong> When Stripe reports a paid checkout, the server saves a key and emails it. Refunds and disputes follow the rules in Lemon Squeezy's guide: a full refund expires the key, and a dispute disables it until it ends in your favour.</li>
+                        <li><strong>Covers the gap while you move.</strong> Until Lemon Squeezy stops, a key or activation your server has not seen is looked up there once and kept, if it belongs to your store.</li>
+                        <li><strong>Never turns trouble into a refusal.</strong> If the server has a problem, the reply carries no <code>valid</code> field, so a well-behaved app does not lock a paying customer.</li>
+                        <li><strong>Stays small.</strong> About 900 lines of plain JavaScript with nothing to install. You can read all of it in an afternoon.</li>
+                    </ul>
+                </div>
+                <div class="rv" style="--d: 0.12s" id="not">
+                    <p class="eyebrow">Built for one job</p>
+                    <h2>Does one thing. Does it right.</h2>
+                    <ul class="tick">
+                        <li><strong>Made for apps you sell once.</strong> One-time purchases are the whole focus. Keys from a Lemon Squeezy subscription still come across with their expiry date and work until then.</li>
+                        <li><strong>No dashboard to learn.</strong> Find, issue, disable or resend a key with one web call each. The setup guide lists every one.</li>
+                        <li><strong>Works beside your payment provider.</strong> Stripe, or whoever you choose, takes the money and handles tax. The kit looks after the keys.</li>
+                        <li><strong>Your download link in every license email.</strong> Each buyer gets the key and your own download address together.</li>
+                    </ul>
+                    <h3 style="margin-top: 30px;">What you bring</h3>
+                    <p>A Cloudflare account that manages a domain of yours, Node.js 22.13 or later, and your Lemon Squeezy API key (used on your computer only). For new keys: a Stripe account and a mail service. Resend is built in, and your own sender plugs in.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="how" aria-labelledby="how-title">
+            <div class="wrap">
+                <p class="eyebrow rv"><span class="part">4</span> Now it's yours</p>
+                <h2 id="how-title" class="rv">The same four steps, for your store</h2>
+                <p class="sub rv">Click through them. The tools only read from Lemon Squeezy: they change and delete nothing there. The numbers below are from my own store.</p>
+                <div class="steps">
+                    <div class="step-list rv" role="tablist" aria-label="The four steps">
+                        <button type="button" role="tab" aria-selected="true" aria-controls="term" data-step="0"><span class="n">1</span><span><strong>Copy your keys out</strong><span class="d">One read-only command copies your products, keys and activations onto your computer.</span></span></button>
+                        <button type="button" role="tab" aria-selected="false" aria-controls="term" data-step="1"><span class="n">2</span><span><strong>Load them into your server</strong><span class="d">Every key keeps its exact text, its id numbers, its limit, its expiry date and its activations.</span></span></button>
+                        <button type="button" role="tab" aria-selected="false" aria-controls="term" data-step="2"><span class="n">3</span><span><strong>Prove it</strong><span class="d">One command asks Lemon Squeezy and your server about every key and compares the replies in full.</span></span></button>
+                        <button type="button" role="tab" aria-selected="false" aria-controls="term" data-step="3"><span class="n">4</span><span><strong>Point your app at it</strong><span class="d">Swap one address and ship the update. The paths and replies are unchanged.</span></span></button>
+                    </div>
+                    <div class="term rv" style="--d: 0.12s">
+                        <div class="app-top"><i></i><i></i><i></i><span id="term-title">Terminal &middot; step 1 of 4</span></div>
+                        <pre id="term" role="tabpanel" aria-live="polite"><span class="p">$</span> npm run export
+
+products                 8 rows
+license-keys             501 rows
+license-key-instances    5 rows
+...
+Saved in private/ls-export. Next: node tools/build-import.mjs
+
+<span class="ok"># nothing was changed at Lemon Squeezy</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="differs">
+            <div class="wrap">
+                <p class="eyebrow rv">Better than the original</p>
+                <h2 id="differs" class="rv">Where it beats Lemon Squeezy, on purpose</h2>
+                <div class="table-wrap rv">
+                    <table>
+                        <thead><tr><th scope="col"></th><th scope="col">Lemon Squeezy</th><th scope="col">License Kit</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">A key typed with spaces or the wrong kind of dash</th><td data-label="Lemon Squeezy">Not found</td><td data-label="License Kit">Found</td></tr>
+                            <tr><th scope="row">Server trouble</th><td data-label="Lemon Squeezy">Varies</td><td data-label="License Kit">A clear error with no <code>valid</code> field, never a false "not valid"</td></tr>
+                            <tr><th scope="row">Request limit</th><td data-label="Lemon Squeezy">60 a minute for everything</td><td data-label="License Kit">20 a minute per key, so one busy key never blocks the rest</td></tr>
+                            <tr><th scope="row">Id numbers of keys sold after the move</th><td data-label="Lemon Squeezy">Continue its series</td><td data-label="License Kit">Start at 2,000,000,000, so new never collides with old</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="trust" aria-labelledby="trust-title">
+            <div class="wrap">
+                <p class="eyebrow rv">Who you are buying from</p>
+                <h2 id="trust-title" class="rv">One developer, and people who use my apps</h2>
+                <p class="sub rv">Real words from customers and users of my Mac apps, sent by email and posted on X and GitHub. License Kit comes from the same developer, built with the same care.</p>
+            </div>
+            <div class="voices rv" role="group" aria-label="What people say about SaneApps">
+                <div class="voices-track">
+                        <figure class="voice"><blockquote>"The app and setup are extremely polished and professional, the best on the market by far."</blockquote><figcaption><strong>Glenn C.</strong> by email</figcaption></figure>
+                        <figure class="voice"><blockquote>"We all appreciate your rapid attention to all these recent concerns."</blockquote><figcaption><strong>MartySkinner</strong> on GitHub</figcaption></figure>
+                        <figure class="voice"><blockquote>"Checkout was perfect and the app is nicely done and getting even better. Congrats on the great work."</blockquote><figcaption><strong>Steven B.</strong> by email</figcaption></figure>
+                        <figure class="voice"><blockquote>"That's why I love independent developers…"</blockquote><figcaption><strong>Martin S.</strong> by email</figcaption></figure>
+                        <figure class="voice"><blockquote>"I really think your app deserves much more recognition. I'm rooting for you!"</blockquote><figcaption><strong>@3ryooo</strong> on X</figcaption></figure>
+                        <figure class="voice"><blockquote>"Actually local and no telemetry is the only way to do this, cool, will check it."</blockquote><figcaption><strong>@manuotel</strong> on X</figcaption></figure>
+                        <figure class="voice" aria-hidden="true"><blockquote>"The app and setup are extremely polished and professional, the best on the market by far."</blockquote><figcaption><strong>Glenn C.</strong> by email</figcaption></figure>
+                        <figure class="voice" aria-hidden="true"><blockquote>"We all appreciate your rapid attention to all these recent concerns."</blockquote><figcaption><strong>MartySkinner</strong> on GitHub</figcaption></figure>
+                        <figure class="voice" aria-hidden="true"><blockquote>"Checkout was perfect and the app is nicely done and getting even better. Congrats on the great work."</blockquote><figcaption><strong>Steven B.</strong> by email</figcaption></figure>
+                        <figure class="voice" aria-hidden="true"><blockquote>"That's why I love independent developers…"</blockquote><figcaption><strong>Martin S.</strong> by email</figcaption></figure>
+                        <figure class="voice" aria-hidden="true"><blockquote>"I really think your app deserves much more recognition. I'm rooting for you!"</blockquote><figcaption><strong>@3ryooo</strong> on X</figcaption></figure>
+                        <figure class="voice" aria-hidden="true"><blockquote>"Actually local and no telemetry is the only way to do this, cool, will check it."</blockquote><figcaption><strong>@manuotel</strong> on X</figcaption></figure>
+                </div>
+            </div>
+            <div class="wrap">
+                <p class="fine rv">Most of these also appear on <a href="https://saneclick.com">saneclick.com</a>, <a href="https://sanehosts.com">sanehosts.com</a>, <a href="https://sanesales.com">sanesales.com</a> and <a href="https://sanebar.com">sanebar.com</a>. All my apps: <a href="/">saneapps.com</a>.</p>
+            </div>
+        </section>
+
+        <section id="promise" aria-labelledby="promise-title">
+            <div class="wrap">
+                <p class="eyebrow rv">The Sane promise</p>
+                <h2 id="promise-title" class="rv">Built the way I'd want it sold to me</h2>
+                <div class="promise">
+                    <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><h3>Yours, on your account</h3><p>It runs in your own Cloudflare account. Your customers' names, emails and keys stay in your database. I never receive them.</p></div>
+                    <div class="rv" style="--d: 0.1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.2-9A5.2 5.2 0 0112 6.6 5.2 5.2 0 0121.2 12C19 16.400 12 21 12 21z"/></svg><h3>Pay once</h3><p>$79, one time. No subscription and no share of your sales. You get the full source code and may change it for your own products.</p></div>
+                    <div class="rv" style="--d: 0.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.400-3 7.600-7 9-4-1.400-7-4.600-7-9V6l7-3z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg><h3>Calm by design</h3><p>Small enough to read, tested key by key, and built so that a bad day on the server never locks out someone who paid.</p></div>
+                </div>
+                <p class="verse rv">"For God has not given us a spirit of fear, but of power and of love and of a sound mind." 2 Timothy 1:7</p>
+            </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title">
+            <div class="wrap">
+                <p class="eyebrow rv">Questions</p>
+                <h2 id="faq-title" class="rv">Asked before you ask</h2>
+                <div class="rv">
+                    <details><summary>Will the Lemon Squeezy License API keep working after 31 March 2027?</summary><p>No. Lemon Squeezy's digital fulfillment guide says that after March 31, 2027, license keys, files and links hosted on Lemon Squeezy will become inaccessible, and it names the License API among them. Stripe Managed Payments does not deliver license keys.</p></details>
+                    <details><summary>Do my customers need new license keys?</summary><p>No. The import keeps every key's exact text, its id numbers, its activation limit, its expiry date and its existing activations. An app that stored an activation id keeps using it.</p></details>
+                    <details><summary>What do I have to change in my app?</summary><p>One web address. Replace <code>https://api.lemonsqueezy.com</code> with your own server's address. The three paths (validate, activate, deactivate) and every reply stay the same.</p></details>
+                    <details><summary>Where is my customers' data kept?</summary><p>In a database in your own Cloudflare account. SaneApps never receives your keys or your customers' names or emails.</p></details>
+                    <details><summary>Does it handle subscriptions?</summary><p>License Kit is made for apps sold with a one-time purchase. Keys that belonged to a Lemon Squeezy subscription still come across with their expiry date and keep working until that date.</p></details>
+                    <details><summary>Lemon Squeezy's guide has a prompt for building this with an AI coding agent. Why buy a kit?</summary><p>That prompt is a starting point: an AI agent writes the code, and Lemon Squeezy tells you to review and test it yourself before real customers use it. License Kit is the finished article. It has already been compared with the live service reply by reply, 506 of 506 identical, and it comes with the tool that runs the same comparison on your own keys. You skip the build, the review and the guesswork.</p></details>
+                    <details><summary>Do I have to use Stripe?</summary><p>Not for existing keys. To issue new keys the server listens for a paid Stripe checkout, or you issue a key yourself with one web call from any payment system.</p></details>
+                    <details><summary>What about customers who do not update my app?</summary><p>Old copies go on asking Lemon Squeezy until they are updated. That is why the app update matters more than anything else here: ship it as early as you can.</p></details>
+                    <details><summary>I already bought it. Where is the download?</summary><p>On the <a href="/license-kit/download">download page</a>. Paste the key from your email.</p></details>
+                </div>
+            </div>
+        </section>
+
+        <section aria-label="Get the kit">
+            <div class="wrap">
+                <div class="final rv">
+                    <h2>Move your keys while it's still a calm job</h2>
+                    <p class="sub"><span id="countdown-2">Lemon Squeezy shuts down on 31 March 2027.</span> $79 once. Your key and the download arrive by email within a minute.</p>
+                    <a class="btn btn-main" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-footer">Get the kit <span>$79</span></a>
+                    <p class="small" style="margin-top: 18px;">Questions before you buy? Write to me: <a href="mailto:hi@saneapps.com">hi@saneapps.com</a></p>
+                </div>
+                <p class="fine rv">Lemon Squeezy, Stripe, Cloudflare and Resend are names of their owners. SaneApps License Kit is not made, endorsed or supported by any of them. The kit is provided as it is, under the license terms included with it.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <p>Made with care in America by Mr. Sane &middot; Part of the <a href="https://saneapps.com">SaneApps</a> family</p>
+            <p><a href="/">All apps</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="https://github.com/sane-apps">GitHub</a></p>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var $ = function (id) { return document.getElementById(id); };
+
+        // Rise into place on scroll.
+        var seen = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.rv').forEach(function (el) { seen.observe(el); });
+
+        // Days left, counted on the visitor's own clock.
+        var days = Math.ceil((Date.UTC(2027, 2, 31, 23, 59, 59) - Date.now()) / 86400000);
+        if (days > 1) {
+            $('countdown').textContent = 'in ' + days + ' days';
+            $('countdown-2').textContent = days + ' days until Lemon Squeezy shuts down.';
+        }
+
+        // The glow follows the pointer across the hero.
+        var hero = document.querySelector('.hero');
+        if (!calm) hero.addEventListener('pointermove', function (e) {
+            var r = hero.getBoundingClientRect();
+            hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+
+        // The reading line under the header grows as the story is read.
+        var bar = $('progress'), ticking = false;
+        function progress() {
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+            ticking = false;
+        }
+        window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
+        progress();
+
+        // ---- The demo ----
+        var state = { server: 'ls', when: 'now' }, run = 0, played = { after: false, own: false };
+        var screen = $('screen'), verdict = $('verdict'), wire = $('wire'), srv = $('srv');
+        var HOST = { ls: 'api.lemonsqueezy.com', own: 'license.yourdomain.com' };
+        var REPLY = ['HTTP 200', '{', '  "valid": <span class="ok">true</span>,', '  "error": null,',
+            '  "license_key": { "status": "active",', '    "activation_usage": 1, ... },',
+            '  "meta": { "store_id": 777, ... }', '}'];
+        var wait = function (ms) { return new Promise(function (r) { setTimeout(r, calm ? 0 : ms); }); };
+
+        function setVerdict(kind, text) {
+            verdict.className = 'verdict' + (kind ? ' ' + kind : '');
+            $('verdict-text').textContent = text;
+        }
+        function hint() {
+            var h = $('hint');
+            if (state.server === 'ls' && state.when === 'now') h.innerHTML = 'Now set the date to <b>1 April 2027</b>.';
+            else if (state.server === 'ls') h.innerHTML = 'Ouch. Point the app at <b>your own server</b>.';
+            else if (state.when === 'now') h.innerHTML = 'Same reply. Try <b>1 April 2027</b> too.';
+            else h.innerHTML = 'Still answering. <b>That is the whole idea.</b>';
+        }
+        async function check() {
+            var mine = ++run, dead = state.server === 'ls' && state.when === 'after';
+            var head = 'POST /v1/licenses/validate\nHost: <span class="k">' + HOST[state.server] + '</span>\n\n';
+            $('srv-name').textContent = state.server === 'ls' ? 'Lemon Squeezy' : 'Your server';
+            srv.classList.toggle('off', dead);
+            screen.innerHTML = head; screen.classList.add('caret');
+            setVerdict('', 'Checking the key…');
+            wire.className = 'wire'; void wire.offsetWidth; wire.classList.add(dead ? 'dead' : 'go');
+            await wait(760); if (mine !== run) return;
+            if (dead) {
+                screen.innerHTML = head + '<span class="bad">No answer.</span>\n\n// Lemon Squeezy: everything hosted there,\n// "including its License API, will become\n// inaccessible after March 31, 2027."';
+                screen.classList.remove('caret');
+                setVerdict('fail', "Your app can't check the key. What happens to your customer now?");
+                hint(); return;
+            }
+            wire.className = 'wire back';
+            for (var i = 0; i < REPLY.length; i++) {
+                screen.innerHTML = head + REPLY.slice(0, i + 1).join('\n');
+                await wait(70); if (mine !== run) return;
+            }
+            if (state.server === 'own') screen.innerHTML += '\n<span class="ok">// identical to Lemon Squeezy\'s, field for field</span>';
+            screen.classList.remove('caret');
+            setVerdict('good', state.server === 'own' ? 'Key is valid. Same key, same reply, your server.' : 'Key is valid. Your customer stays unlocked.');
+            hint();
+        }
+        function wireSeg(id, key) {
+            var seg = $(id), buttons = seg.querySelectorAll('button');
+            buttons.forEach(function (b, n) {
+                b.addEventListener('click', function () {
+                    state[key] = b.dataset.v; seg.dataset.on = String(n);
+                    buttons.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+                    check();
+                });
+            });
+        }
+        wireSeg('seg-server', 'server'); wireSeg('seg-when', 'when');
+        $('again').addEventListener('click', check);
+        hint();
+
+        // ---- The four steps ----
+        var STEPS = [
+            ['<span class="p">$</span> npm run export', '', 'products                 8 rows', 'license-keys             501 rows', 'license-key-instances    5 rows', '...', 'Saved in private/ls-export. Next: node tools/build-import.mjs', '', '<span class="ok"># nothing was changed at Lemon Squeezy</span>'],
+            ['<span class="p">$</span> npm run import', '', '501 keys and 5 activations written to private/import.sql', '', '<span class="p">$</span> npx wrangler d1 execute license-kit-db --remote \\', '    --file private/import.sql', '', '<span class="ok"># every key keeps its text, ids, limit, expiry and activations</span>'],
+            ['<span class="p">$</span> npm run compare -- --server https://license.yourdomain.com', '', '  50 of 506 asked, 0 different so far', '  250 of 506 asked, 0 different so far', '  500 of 506 asked, 0 different so far', '', 'asked 506: <span class="ok">506 identical replies</span>, 0 different, 0 Lemon Squeezy did not answer', '  key + activation -> 200 valid: 5', '  key -> 200 valid: 493', '  key -> 400 This license key is expired.: 8'],
+            ['<span class="p">// in your app</span>', '', '<span class="del">- let server = "https://api.lemonsqueezy.com"</span>', '<span class="ok">+ let server = "https://license.yourdomain.com"</span>', '', '   POST /v1/licenses/validate', '   POST /v1/licenses/activate', '   POST /v1/licenses/deactivate', '', '<span class="ok">// same paths, same replies: ship it early</span>']
+        ];
+        var term = $('term'), tabs = document.querySelectorAll('.step-list button'), stepRun = 0;
+        async function showStep(n) {
+            var mine = ++stepRun;
+            tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === n)); });
+            $('term-title').innerHTML = (n === 3 ? 'Your app' : 'Terminal') + ' &middot; step ' + (n + 1) + ' of 4';
+            term.classList.add('caret');
+            for (var i = 0; i < STEPS[n].length; i++) {
+                term.innerHTML = STEPS[n].slice(0, i + 1).join('\n');
+                await wait(i === 0 ? 420 : 150); if (mine !== stepRun) return;
+            }
+            term.classList.remove('caret');
+        }
+        tabs.forEach(function (t) { t.addEventListener('click', function () { showStep(Number(t.dataset.step)); }); });
+
+        // ---- 506 lights ----
+        var lights = $('lights'), count = $('count'), tip = $('tip'), cells = [], order = [];
+        for (var i = 0; i < 506; i++) {
+            var c = document.createElement('i');
+            var kind = i >= 501 ? 'a' : (i % 61 === 17 && order.length < 8 ? 'x' : '');
+            if (kind === 'x') order.push(i);
+            c.dataset.kind = kind; c.dataset.n = String(i + 1);
+            lights.appendChild(c); cells.push(c);
+        }
+        var WHAT = { '': '200 valid', x: '400 "This license key is expired."', a: '200 valid, with its activation' };
+        lights.addEventListener('pointerover', function (e) {
+            var c = e.target; if (!c.dataset || !c.dataset.n || !c.classList.contains('on')) return;
+            tip.textContent = 'Question ' + c.dataset.n + ' of 506: ' + WHAT[c.dataset.kind] + '. Identical reply.';
+        });
+        var lightRun = 0;
+        async function runLights() {
+            var mine = ++lightRun;
+            cells.forEach(function (c) { c.className = ''; });
+            tip.textContent = 'Asking Lemon Squeezy and the kit the same question…';
+            var per = calm ? 506 : 11;
+            for (var i = 0; i < 506; i += per) {
+                for (var j = i; j < Math.min(i + per, 506); j++) cells[j].className = 'on ' + cells[j].dataset.kind;
+                count.textContent = String(Math.min(i + per, 506));
+                await wait(34); if (mine !== lightRun) return;
+            }
+            count.textContent = '506';
+            tip.textContent = '506 asked: 506 identical replies, 0 different. Point at a square.';
+        }
+        $('replay').addEventListener('click', runLights);
+
+        // Start each piece the first time it comes into view.
+        var once = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                once.unobserve(e.target);
+                if (e.target === lights) runLights();
+                else if (e.target === term) showStep(0);
+                else if (e.target === screen) check();
+            });
+        }, { threshold: 0.4 });
+        once.observe(lights); once.observe(term); once.observe(screen);
+    })();
+    </script>
+    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cbd53694e0654329ae1436b06f70a9b4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
