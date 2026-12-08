@@ -12,7 +12,7 @@
 
 ## iPhone and iPad
 - SaneScan: free private document scanner (MIT) with local OCR and PDF export, no account. https://sanescan.saneapps.com/ (guides: https://sanescan.saneapps.com/guides)
-- Via Patrum: the Church Fathers in new English translations, free on the web and on iPhone and iPad, with read-along audio. https://viapatrum.org/
+- Via Patrum: the Church Fathers in modern English translations, free on the web and on iPhone and iPad, with read-along audio. https://viapatrum.org/
 
 ## For software sellers
 - SaneApps License Kit: a license key server you host yourself on Cloudflare. It returns the same replies as the Lemon Squeezy License API (validate, activate, deactivate), imports existing Lemon Squeezy keys and activations unchanged, and issues new keys on a paid Stripe checkout. For sellers whose apps check keys with Lemon Squeezy, which shuts down on 31 March 2027 and whose Stripe migration does not move license keys. One-time purchases only (no subscriptions, file delivery or customer portal). $79 once, full source code. https://saneapps.com/license-kit/
