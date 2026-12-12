@@ -115,6 +115,15 @@
         .footer-links a { color: var(--text-muted); margin: 0 12px; font-size: 0.85rem; }
         .footer-links a:hover { color: var(--text); }
     </style>
+<style>
+nav a,footer a{display:inline-flex;align-items:center;min-height:32px}
+@media(max-width:720px){
+  header .header-content {flex-direction:column;gap:6px;padding:0 10px}
+  header nav {display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  header nav a {margin:0;font-size:14px}
+  header {padding-block:8px}
+}
+</style>
 </head>
 <body>
     <div class="gradient-bg"></div>
@@ -158,7 +167,7 @@
             <p>The software is provided "as is" without warranty of any kind. I do my best to keep it working on the latest macOS, but I can't guarantee compatibility with every hardware and software configuration.</p>
 
             <h2>6. Your Data</h2>
-            <p>SaneApps apps keep personal content on your device. Some apps send anonymous aggregate product events, such as Basic vs Pro launch state, upsell views, or license activation, and website traffic is measured with privacy-respecting anonymous aggregate analytics. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
+            <p>SaneApps apps keep personal content on your device. Some apps send anonymous aggregate product events, such as Basic vs Pro launch state, upsell views, or license activation, and website traffic is measured with privacy‑respecting anonymous aggregate analytics. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
 
             <h2>7. Source Code License</h2>
             <p>The source code of SaneClip, SaneHosts, SaneClick, and SaneVideo is licensed under <a href="https://polyformproject.org/licenses/shield/1.0.0">PolyForm Shield 1.0.0</a>. You are free to use, modify, and distribute that source code for any purpose except building a competing product. The source code of SaneBar, SaneSales, and SaneScan is licensed under the <a href="https://opensource.org/license/mit">MIT License</a>. The license in each app&rsquo;s repository governs your use of its source code; these Terms of Service govern your use of the pre-built downloads and the SaneApps websites.</p>

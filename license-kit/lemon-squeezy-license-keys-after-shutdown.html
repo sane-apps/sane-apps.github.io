@@ -126,6 +126,19 @@
         button:hover, .btn:hover, .button:hover, a.cta:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(92, 232, 255, 0.35); }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
+<style>
+figcaption a, cite a {display:inline-block;min-height:28px}
+nav a,footer a{display:inline-flex;align-items:center;min-height:32px}
+td,td code,p code {overflow-wrap:anywhere}
+p code {white-space:normal}
+</style>
+<style id="word-fit">
+p code, li code {display:inline-block;vertical-align:middle;white-space:nowrap;overflow-x:auto;max-width:100%}
+#term {white-space:pre;overflow-x:auto;max-width:100%}
+.table-wrap td {overflow-wrap:normal}
+td code {white-space:nowrap}
+.table-wrap table{min-width:630px}
+</style>
 </head>
 <body>
     <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -158,7 +171,7 @@
                 <div class="table-wrap">
                     <table>
                         <tbody>
-                            <tr><th scope="row">16 November 2026</th><td>Lemon Squeezy announces it is winding down. New sign-ups close.</td></tr>
+                            <tr><th scope="row">16 November 2026</th><td>Lemon Squeezy announces it is winding down. New sign‑ups close.</td></tr>
                             <tr><th scope="row">2 December 2026</th><td>The migration tool to Stripe Managed Payments opens.</td></tr>
                             <tr><th scope="row">Mid-January 2027</th><td>Lemon Squeezy's recommended latest start: "Start no later than mid-January 2027."</td></tr>
                             <tr><th scope="row">31 March 2027</th><td>Lemon Squeezy shuts down. Asked whether the deadline can be extended, its FAQ answers "No."</td></tr>
@@ -195,7 +208,7 @@
                 <h3>Build your own, by hand or with Lemon Squeezy's prompt</h3>
                 <p>It is a small system: a table of keys, an address your app calls, a step that issues a key on a paid order, an email, and an import of the old keys. Lemon Squeezy's <a href="https://docs.lemonsqueezy.com/migration/digital-fulfillment" rel="noopener">digital fulfillment guide</a> lists what such an app must do and includes a long prompt that asks an AI coding agent to write one, with subscriptions, file delivery and a customer portal. It also says to review the generated code and test it before real customers use it. The reply formats below let you check whatever you build.</p>
                 <h3>Use ours</h3>
-                <p><a href="/license-kit/">SaneApps License Kit</a> is the license-key part of that, finished and tested: a server you run on your own Cloudflare account that returns the same replies as the Lemon Squeezy License API, with the export, import and comparison tools. Your app changes one web address. It is made for apps sold with a one-time purchase.</p>
+                <p><a href="/license-kit/">SaneApps License Kit</a> is the license‑key part of that, finished and tested: a server you run on your own Cloudflare account that returns the same replies as the Lemon Squeezy License API, with the export, import and comparison tools. Your app changes one web address. It is made for apps sold with a one-time purchase.</p>
 
                 <h2 id="formats">The License API reply formats</h2>
                 <p>We recorded these from the live service on 7 December 2026. If you build your own replacement, matching them means shipped copies of your app need only a new address.</p>

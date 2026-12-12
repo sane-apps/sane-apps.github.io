@@ -434,8 +434,8 @@
         .sponsor-button:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.12); border-color: rgba(92, 232, 255, 0.5); }
         .sponsor-button svg { transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
         .sponsor-button:hover svg { transform: scale(1.35); }
-        .crypto-grid { display: grid; gap: 10px; max-width: 620px; margin: 0 auto; }
-        .crypto-item { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; text-align: left; transition: transform 0.2s, border-color 0.2s, opacity 0.2s; }
+        .crypto-grid { display: grid;grid-template-columns:minmax(0,1fr); gap: 10px; max-width: 620px; margin: 0 auto; }
+        .crypto-item { min-width:0; display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; text-align: left; transition: transform 0.2s, border-color 0.2s, opacity 0.2s; }
         .crypto-item:hover { transform: translateY(-2px); border-color: rgba(92, 232, 255, 0.5); }
         .crypto-label { flex: none; width: 44px; font-weight: 800; color: var(--accent); }
         .crypto-addr { font-size: 0.82rem; }
@@ -524,7 +524,7 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
 #top .demo-link {display:block;border-radius:16px;overflow:hidden;background:#1e2c59;color:#fff;text-decoration:none}
 #top .demo-link {position:relative}
 .demo-link video {display:block;width:100%;height:auto;aspect-ratio:16/9}
-.demo-caption:not([hidden]) {display:flex;position:absolute;inset:0;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(12,13,34,.52);color:white;border:0;font:700 clamp(16px,2vw,26px)/1.3 system-ui;cursor:pointer}
+.demo-caption:not([hidden]) {display:flex;position:absolute;inset:0;width:100%;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:4%;gap:6px;background:linear-gradient(transparent 32%,rgba(9,16,36,.8));text-shadow:0 2px 5px #000;color:white;border:0;font:700 clamp(16px,2vw,26px)/1.3 system-ui;cursor:pointer}
 .demo-caption span {display:grid;place-items:center;padding-left:4px;background:#62f8ff;color:#0c0d22;border-radius:50%;width:clamp(52px,6vw,84px);aspect-ratio:1}
 .demo-caption:hover span {background:white}
 .demo-caption:focus-visible {outline:3px solid white;outline-offset:-5px}
@@ -552,8 +552,37 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
     .demo-link video{aspect-ratio:9/16}
     .demo-caption:not([hidden]){justify-content:flex-start;padding:18px 6px;gap:6px;background:linear-gradient(#071329cf,transparent 32%)}
     .demo-caption span{width:44px}
+    .demo-caption:not([hidden]){flex-direction:row;font-size:15px;padding:14px 6px;justify-content:center;align-items:flex-start;line-height:44px;background:linear-gradient(#071329f0,transparent 26%)}
+    #top h1{font-size:clamp(32px,9.6vw,44px)}
+    #top .tagline{font-size:17px;line-height:1.38}
+    #top .cta-row{gap:8px}
+    #top .btn{padding:0 12px;font-size:15px}
 }
-</style></head>
+</style><style>
+#top .film-script{grid-column:1 / -1;display:block;text-align:left;font-size:16px;line-height:1.55;border:0;background:none;padding:0;min-width:0}
+#top .film-script summary{display:list-item;width:fit-content;cursor:pointer;color:#78edff;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+#top .film-script p{max-width:62ch;margin:0 0 14px;color:#dde9ff}
+#top .demo-caption small{font-weight:600;font-size:15px;color:#c7faff}
+@media(max-width:600px) and (orientation:portrait){#top .demo-caption small{display:none}}
+</style>
+<style id="viewport-adjustments">
+html {scroll-padding-bottom:110px}
+.sustainability-body > *{min-width:0}
+#sane-sticky-cta {bottom:calc(10px + env(safe-area-inset-bottom, 0px));box-sizing:border-box}
+#sane-sticky-cta[aria-hidden="true"] {visibility:hidden;pointer-events:none}
+#sane-sticky-cta a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box}
+#sane-sticky-cta .sane-sticky-cta__btn {background:#1755ae;color:white}
+#sane-sticky-cta .sane-sticky-cta__btn:hover {background:#0e468f}
+@media(max-width:440px){#sane-sticky-cta .sane-sticky-cta__text{display:none}#sane-sticky-cta .sane-sticky-cta__actions{flex:1;justify-content:space-evenly;font-size:14px}}
+@media(max-height:420px){#sane-sticky-cta{display:none}}
+
+.crypto-addr {display:block;max-width:100%;overflow-x:auto;white-space:nowrap;word-break:normal}
+img.crypto-logo {object-fit:contain}
+a[data-cta="cross_sell_saneapps_hub"],.hero a[href*="ref=website-hero"]:not(.btn),a.logo-family {display:inline-flex;align-items:center;min-height:28px}
+
+header nav a {display:inline-flex;align-items:center;min-height:32px}
+</style>
+</head>
 <body>
     <script>document.documentElement.classList.add('js');</script>
     <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -604,32 +633,32 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
         <section class="hero" id="top">
             <div class="container hero-grid" id="dave">
                 <div class="hero-copy">
-                    <h1>Dave opened YouTube for one video.</h1>
-                    <p class="tagline">The Feed had other plans. SaneBar hides Shorts in Safari so you can watch what you came for.</p>
+                    <h1>I build apps for my humans.</h1>
+                    <p class="tagline">I’m Mr. Sane, a cat and a developer. My humans, Dave and Grace, kept paying for apps that spied on them. So I made my own.</p>
                     <div class="cta-row">
                         <a class="btn btn-main" href="#mac">Find my app</a>
-                        <a class="btn btn-ghost" href="#apps">Browse all apps</a>
+                        <a class="btn btn-ghost" href="#apps">See the apps</a>
                     </div>
                 </div>
                 <div class="demo-link">
-                    <video id="feed-film" width="1920" height="1080" playsinline preload="none" controls
-                        poster="assets/dave-vs-the-feed-ch1-poster-16x9.webp" aria-label="Dave vs the Feed, a SaneBar short film">
-                        <source media="(max-width:600px) and (orientation:portrait)" src="https://sanebar.com/videos/dave-vs-the-feed-ch1-c-9x16.mp4" type="video/mp4">
-                        <source src="https://sanebar.com/videos/dave-vs-the-feed-ch1-d-16x9.mp4" type="video/mp4">
+                    <video id="sane-film" width="1920" height="1080" playsinline preload="none" controls
+                        poster="films/f097e9e7ab/16x9.jpg" aria-label="Why Mr. Sane built seven apps for Dave and Grace, narrated by Mr. Sane with captions">
+                        <source media="(max-width:600px) and (orientation:portrait)" src="films/f097e9e7ab/9x16.mp4" type="video/mp4">
+                        <source src="films/f097e9e7ab/16x9.mp4" type="video/mp4">
                     </video>
-                    <button type="button" class="demo-caption" hidden aria-controls="feed-film">
-                        <span aria-hidden="true">▶</span> Does this seem familiar?
+                    <button type="button" class="demo-caption" hidden aria-controls="sane-film">
+                        <span aria-hidden="true">▶</span> Does this seem familiar?<small>1:35</small>
                     </button>
                     <script>
                         (() => {
-                            const film = document.getElementById('feed-film');
+                            const film = document.getElementById('sane-film');
                             const cover = film.nextElementSibling;
                             const tall = matchMedia(film.querySelector('source').media);
                             tall.addEventListener('change', () => {
                                 if (!cover.hidden) { film.load(); showCover(); }
                             });
                             function showCover() {
-                                film.poster = 'assets/dave-vs-the-feed-ch1-poster-' + (tall.matches ? 'c-9x16' : '16x9') + '.webp';
+                                film.poster = 'films/f097e9e7ab/' + (tall.matches ? '9x16' : '16x9') + '.jpg';
                                 film.controls = false;
                                 cover.hidden = false;
                             }
@@ -649,6 +678,13 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
                     <span>No subscription</span>
                     <span>Actively maintained</span>
                 </div>
+                <details class="film-script"><summary>Read Mr. Sane’s story</summary>
+                        <p>I'm Mr. Sane. Developer. These are my humans, Dave and Grace. They need feeding twice a day. So, apparently, did their software. Subscriptions that bill them monthly for nothing. Apps that watch over their shoulders. I was not having it. So I built my own. One at a time.</p>
+                        <p>Dave opened one video. The feed kept him until two. SaneBar hides YouTube Shorts in Safari, and tracks nothing. Dave visited a recipe. Forty things visited Dave. SaneHosts blocks ads and trackers across his Mac.</p>
+                        <p>Dave copied a link, then a bin reminder. SaneClip remembered the link. Grace needed one JPEG. Nine download buttons later, I built SaneClick. Now she converts it in Finder.</p>
+                        <p>Three dashboards to learn one number. SaneSales puts Stripe, Gumroad and Lemon Squeezy in one app, and SaneApps never sees the numbers. Sixty-one ums in one tutorial. SaneVideo cuts the long pauses, on the Mac, and uploads nothing. A shoebox of receipts. SaneScan reads them on the phone, and Dave searches the exported PDF for the toaster.</p>
+                        <p>Clip, Click and Hosts come as one bundle. $34.99, once. Grace has stopped asking about subscriptions. Dave has stopped looking over his shoulder. They're good humans. Mostly. No subscriptions. No spying.</p>
+                    </details>
             </div>
         </section>
 
@@ -757,7 +793,7 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
                             <span class="app-name">Via Patrum</span>
                             <span class="app-status live">Live</span>
                         </div>
-                        <p class="app-desc">The Church Fathers in modern English translations, on the web and on iPhone and iPad. Read offline in the app, listen with read-along highlighting, and search every work. Free, no account.</p>
+                        <p class="app-desc">The Church Fathers in modern English translations, on the web and on iPhone and iPad. Read offline in the app, listen with read‑along highlighting, and search every work. Free, no account.</p>
                         <div class="app-links">
                             <a href="https://viapatrum.org">Get Via Patrum &rarr;</a>
                             <a href="https://www.youtube.com/@viapatrums" onclick="event.stopPropagation()">Watch on YouTube &rarr;</a>
@@ -784,13 +820,13 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
           <p>Dave needed a JPEG. With SaneClick, he can convert his photo right in Finder.</p>
           <div class="trail"><a href="https://saneclick.com/#dave">Watch Dave vs. the Maze</a><a href="#episodes">All Dave stories</a></div>
           <h2 id="episodes">Dave’s stories</h2>
-          <div class="trail"><a href="https://saneclip.com/#dave">SaneClip · The Overwrite</a>
-<a href="https://saneclick.com/#dave">SaneClick · The Maze</a>
-<a href="https://sanebar.com/#dave">SaneBar · The Feed</a>
+          <div class="trail"><a href="https://sanebar.com/#dave">SaneBar · The Feed</a>
 <a href="https://sanehosts.com/#dave">SaneHosts · The Pop-up Swarm</a>
-<a href="https://sanescan.saneapps.com/#dave">SaneScan · The Shoebox</a>
+<a href="https://saneclip.com/#dave">SaneClip · The Overwrite</a>
+<a href="https://saneclick.com/#dave">SaneClick · The Maze</a>
 <a href="https://sanesales.com/#dave">SaneSales · The Tab Stack</a>
 <a href="https://sanevideo.com/#dave">SaneVideo · The Um</a>
+<a href="https://sanescan.saneapps.com/#dave">SaneScan · The Shoebox</a>
 </div>
         </div></section>
         <div class="container"><div class="mac" id="mac">
@@ -866,14 +902,14 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
         <!-- For your Mac -->
         <section class="bundle-section" aria-label="SaneApps Everything Bundle">
             <div class="container">
-                <p class="eyebrow reveal"><span class="part">3</span>One key for all</p>
+                <p class="eyebrow reveal"><span class="part">3</span>One key for three Mac apps</p>
                 <div class="bundle-card reveal">
                     <div>
                         <div class="bundle-icons">
                             <img src="icons/saneclip-icon.png" alt="SaneClip" width="58" height="58" loading="lazy" decoding="async"><img src="icons/saneclick-icon.png" alt="SaneClick" width="58" height="58" loading="lazy" decoding="async"><img src="icons/sanehosts-icon.png" alt="SaneHosts" width="58" height="58" loading="lazy" decoding="async">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2m-4 4 3 3m-6 0 2.5 2.5"/></svg>
                         </div>
-                        <h2>Every paid Mac app in one bundle.</h2>
+                        <h2>Three Mac apps. $34.99 once.</h2>
                         <p>One license key unlocks Pro in SaneClip, SaneClick and SaneHosts. SaneSales and SaneVideo are free for everyone.</p>
                         <div class="bundle-actions">
                             <a class="bundle-button" href="https://go.saneapps.com/buy/bundle?ref=saneapps-home">Get the bundle</a>
@@ -1268,7 +1304,21 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
 </style>
 <script>
 (function(){var b=document.getElementById("sane-sticky-cta");if(!b)return;var f=document.querySelector("footer");
-function u(){var y=window.scrollY||0,h=window.innerHeight;var nearEnd=f&&f.getBoundingClientRect().top<h;var show=y>h*0.9&&!nearEnd;b.classList.toggle("is-visible",show);b.setAttribute("aria-hidden",show?"false":"true");b.querySelectorAll("a").forEach(function(a){a.tabIndex=show?0:-1})}
+var blockers = Array.from(document.querySelectorAll('main video, .dave-film, #feed-film, .demo-link, main button, main summary, main input, main select, main a[href], .brew-install'));
+function u() {
+  var h = window.innerHeight, box = b.getBoundingClientRect();
+  var show = window.scrollY > h * .9 && h > 420 && !(f && f.getBoundingClientRect().top < h);
+  if (show) {
+    var top = h - box.height - (parseFloat(getComputedStyle(b).bottom) || 0);
+    show = !blockers.some(function(el) {
+      var r = el.getBoundingClientRect();
+      return r.width && r.bottom > top - 4 && r.top < h && r.right > box.left && r.left < box.right;
+    });
+  }
+  b.classList.toggle('is-visible', show);
+  b.setAttribute('aria-hidden', String(!show));
+  b.querySelectorAll('a').forEach(function(a){a.tabIndex=show?0:-1});
+}
 window.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);u();})();
 </script>
 </body>

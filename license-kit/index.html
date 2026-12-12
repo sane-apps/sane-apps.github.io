@@ -362,6 +362,32 @@
             .voices-track [aria-hidden] { display: none; }
         }
     </style>
+<style>
+figcaption a, cite a {display:inline-block;min-height:28px}
+nav a,footer a{display:inline-flex;align-items:center;min-height:32px}
+.app-body>*{min-width:0}
+.seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{min-width:0}
+@media(max-width:440px){
+  .seg.mono{grid-template-columns:1fr}
+  .seg.mono::before{display:none}
+  .seg.mono button{font-size:13px}
+  .seg.mono button[aria-pressed="true"]{background:var(--accent);border-radius:9px}
+  .app-body{padding-inline:12px}
+}
+</style>
+<style id="word-fit">
+p code, li code {display:inline-block;vertical-align:middle;white-space:nowrap;overflow-x:auto;max-width:100%}
+#term {white-space:pre;overflow-x:auto;max-width:100%}
+.table-wrap td {overflow-wrap:normal}
+td code {white-space:nowrap}
+
+@media(max-width:520px){
+.table-wrap td {padding:10px 0 0}
+.table-wrap td::before {position:static;display:block;padding-bottom:3px}
+}
+
+</style>
 </head>
 <body>
     <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -505,7 +531,7 @@ HTTP 200
                         <li><strong>Keeps existing keys working.</strong> Imported keys answer with the same store, product, variant, order and customer numbers as before.</li>
                         <li><strong>Issues new keys.</strong> When Stripe reports a paid checkout, the server saves a key and emails it. Refunds and disputes follow the rules in Lemon Squeezy's guide: a full refund expires the key, and a dispute disables it until it ends in your favour.</li>
                         <li><strong>Covers the gap while you move.</strong> Until Lemon Squeezy stops, a key or activation your server has not seen is looked up there once and kept, if it belongs to your store.</li>
-                        <li><strong>Never turns trouble into a refusal.</strong> If the server has a problem, the reply carries no <code>valid</code> field, so a well-behaved app does not lock a paying customer.</li>
+                        <li><strong>Never turns trouble into a refusal.</strong> If the server has a problem, the reply carries no <code>valid</code> field, so a well‑behaved app does not lock a paying customer.</li>
                         <li><strong>Stays small.</strong> About 900 lines of plain JavaScript with nothing to install. You can read all of it in an afternoon.</li>
                     </ul>
                 </div>
