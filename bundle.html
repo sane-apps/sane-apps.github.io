@@ -200,6 +200,13 @@
             .hero, .included, .steps { grid-template-columns: 1fr; }
             .price-panel { padding: 24px; }
         }
+        @media (max-width: 480px) {
+            main { padding-top: 96px; }
+            .hero { gap: 16px; }
+            h1 { font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.06; margin-bottom: 12px; }
+            .lead { font-size: 1.05rem; }
+            .price-panel { padding: 16px; }
+        }
     </style>
 <style>
 .trials {margin-top:18px;line-height:1.6}
