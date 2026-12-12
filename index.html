@@ -602,12 +602,8 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
             <nav>
                 <a href="#episodes">Dave’s stories</a>
                 <a href="#apps">Apps</a>
-                <a href="/bundle">Bundle</a>
-                <a href="https://viapatrum.org/downloads/">Library</a>
                 <a href="/guides">Guides</a>
-                <a href="https://github.com/sane-apps">GitHub</a>
                 <a href="mailto:hi@saneapps.com">Contact</a>
-                <a href="https://github.com/sponsors/MrSaneApps" target="_blank" rel="noopener">Donate</a>
                 <a href="/bundle" class="pill">Get the Bundle</a>
             </nav>
 
@@ -625,22 +621,19 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
         <a href="#apps" onclick="toggleMobileNav()">Apps</a>
         <a href="#episodes" onclick="toggleMobileNav()">Dave’s stories</a>
         <a href="/bundle" onclick="toggleMobileNav()">Bundle</a>
-        <a href="https://viapatrum.org/downloads/" onclick="toggleMobileNav()">Library</a>
         <a href="/guides" onclick="toggleMobileNav()">Guides</a>
-        <a href="https://github.com/sane-apps" onclick="toggleMobileNav()">GitHub</a>
         <a href="mailto:hi@saneapps.com" onclick="toggleMobileNav()">Contact</a>
-        <a href="https://github.com/sponsors/MrSaneApps" onclick="toggleMobileNav()" style="color: var(--accent);">Sponsor</a>
     </div>
 
     <main>
         <section class="hero" id="top">
             <div class="container hero-grid" id="dave">
                 <div class="hero-copy">
-                    <h1>I build apps for my humans.</h1>
-                    <p class="tagline">I’m Mr. Sane, a cat and a developer. My humans, Dave and Grace, kept paying for apps that spied on them. So I made my own.</p>
+                    <h1>Private apps for Mac, iPhone and iPad</h1>
+                    <p class="tagline">Find a copied link, convert photos in Finder or block trackers across your Mac.</p>
                     <div class="cta-row">
-                        <a class="btn btn-main" href="#mac">Find my app</a>
-                        <a class="btn btn-ghost" href="#apps">See the apps</a>
+                        <a class="btn btn-main" href="#apps">Browse apps</a>
+                        <a class="btn btn-ghost" href="/bundle">3 Mac apps · $34.99</a>
                     </div>
                 </div>
                 <div class="demo-link">
@@ -676,11 +669,6 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                         })();
                     </script>
                 </div>
-                <div class="trust-badges">
-                    <a href="/privacy" style="color: inherit; text-decoration: none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align: -2px; margin-right: 6px;"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>Privacy by design</a>
-                    <span>No subscription</span>
-                    <span>Actively maintained</span>
-                </div>
                 <details class="film-script"><summary>Read Mr. Sane’s story</summary>
                         <p>I'm Mr. Sane, and these are my humans, Dave and Grace. They need feeding twice a day. It turns out their software did too. Every app wanted a monthly subscription, and half of them were watching over their shoulders. So I built my own.</p>
                         <p>One night Dave opened a single video, and the feed kept him up until two. SaneBar hides the Shorts, and it tracks nothing. Then he visited a recipe, and forty trackers came along with it. SaneHosts blocks the ads and trackers before they load.</p>
@@ -693,8 +681,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
 
         <section class="apps-section first" id="apps">
             <div class="container">
-                <p class="eyebrow reveal"><span class="part">2</span>The apps</p>
-                <h2 class="section-title reveal">For your Mac, iPhone and iPad</h2>
+                <h2 class="section-title reveal">Choose an app</h2>
                 <div class="apps-grid">
                     <!-- SaneClip -->
                     <div class="app-card featured reveal" onclick="window.location.href='https://saneclip.com'">
@@ -702,7 +689,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                             <picture><source srcset="icons/saneclip-icon.webp" type="image/webp"><img src="icons/saneclip-icon.png" alt="SaneClip" class="app-icon" width="256" height="256" fetchpriority="high" decoding="async"></picture>
                             <span class="app-name">SaneClip</span>
                         </div>
-                        <p class="app-desc">Private clipboard history for Mac. Touch ID lock, AES-256 encrypted history, OCR capture, snippets and a free iPhone companion. Try it free for 14 days, then $14.99 once.</p>
+                        <p class="app-desc">Search clipboard history and lock it with Touch ID on Mac.<br><strong>14 days free, then $14.99 once</strong></p>
                         <div class="app-links">
                             <a href="https://saneclip.com">Get SaneClip &rarr;</a>
                         </div>
@@ -714,7 +701,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                             <img src="icons/saneclick-icon.png" alt="SaneClick" class="app-icon">
                             <span class="app-name">SaneClick</span>
                         </div>
-                        <p class="app-desc">Copy a file path from Finder on Mac. Choose from 62 right-click actions. Try it free for 14 days, then $14.99 once.</p>
+                        <p class="app-desc">Convert photos, resize files and run scripts with 62 Finder actions.<br><strong>14 days free, then $14.99 once</strong></p>
                         <div class="app-links">
                             <a href="https://saneclick.com">Get SaneClick &rarr;</a>
                         </div>
@@ -726,7 +713,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                             <img class="app-icon" src="icons/sanebar-icon.webp" alt="SaneBar Safari extension" width="256" height="256" loading="lazy">
                             <span class="app-name">SaneBar</span>
                         </div>
-                        <p class="app-desc">Hide YouTube Shorts in Safari on iPhone and iPad so you can watch the video you came for.</p>
+                        <p class="app-desc">Hide Shorts and Reels in Safari on iPhone and iPad.<br><strong>$4.99 once</strong></p>
                         <div class="app-links"><a href="https://sanebar.com">Get SaneBar for Safari &rarr;</a></div>
                     </div>
 
@@ -736,10 +723,9 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                             <picture><source srcset="icons/sanehosts-icon.webp" type="image/webp"><img src="icons/sanehosts-icon.png" alt="SaneHosts" class="app-icon" width="256" height="256" loading="lazy" decoding="async"></picture>
                             <span class="app-name">SaneHosts</span>
                         </div>
-                        <p class="app-desc">Block ads and trackers in every app on your Mac. New: allow the sites you need, keep lists current every week, and lock protection with Touch ID. Try it free for 14 days, then $14.99 once.</p>
+                        <p class="app-desc">Block ads and trackers across Mac apps. Allow sites you trust.<br><strong>14 days free, then $14.99 once</strong></p>
                         <div class="app-links">
                             <a href="https://sanehosts.com">Get SaneHosts &rarr;</a>
-                            <a href="https://sanehosts.com/how-to-lock-hosts-file-touch-id-mac" onclick="event.stopPropagation()">Touch ID lock guide &rarr;</a>
                         </div>
                     </div>
 
@@ -750,7 +736,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                             <span class="app-name">SaneSales</span>
                             <span class="app-status live">Free</span>
                         </div>
-                        <p class="app-desc">Track Lemon Squeezy, Gumroad and Stripe sales in one dashboard on Mac, iPhone, iPad and Apple Watch. Revenue charts, widgets and CSV export. Free and MIT licensed.</p>
+                        <p class="app-desc">See Stripe, Gumroad and Lemon Squeezy sales on Mac, iPhone, iPad and Apple Watch.</p>
                         <div class="app-links">
                             <a href="https://sanesales.com">Get SaneSales &rarr;</a>
                         </div>
@@ -763,7 +749,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                             <span class="app-name">SaneVideo</span>
                             <span class="app-status live">Free</span>
                         </div>
-                        <p class="app-desc">Record your screen with your camera on your Mac. One click cuts the silences and ums. Captions, YouTube exports and vertical Shorts. Free, with every feature.</p>
+                        <p class="app-desc">Record your screen and camera on Mac. Trim silence and filler words in one click.</p>
                         <div class="app-links">
                             <a href="https://sanevideo.com">Get SaneVideo &rarr;</a>
                         </div>
@@ -772,6 +758,28 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
             </div>
         </section>
 
+        <section class="bundle-section" aria-label="SaneApps Everything Bundle">
+            <div class="container">
+                <div class="bundle-card reveal">
+                    <div>
+                        <div class="bundle-icons">
+                            <img src="icons/saneclip-icon.png" alt="SaneClip" width="58" height="58" loading="lazy" decoding="async"><img src="icons/saneclick-icon.png" alt="SaneClick" width="58" height="58" loading="lazy" decoding="async"><img src="icons/sanehosts-icon.png" alt="SaneHosts" width="58" height="58" loading="lazy" decoding="async">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2m-4 4 3 3m-6 0 2.5 2.5"/></svg>
+                        </div>
+                        <h2>Save $9.98 on three Mac apps</h2>
+                        <p>One key unlocks Pro in SaneClip, SaneClick and SaneHosts.</p>
+                        <div class="bundle-actions">
+                            <a class="bundle-button" href="https://go.saneapps.com/buy/bundle?ref=saneapps-home">Get the bundle</a>
+                            <a class="bundle-link" href="/bundle">See what is included &rarr;</a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bundle-price">$34.99</div>
+                        <p>One-time purchase. No subscription.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
         <!-- Free on iPhone, iPad and the web -->
         <section class="apps-section" aria-label="Free apps and sites">
             <div class="container">
@@ -782,9 +790,9 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                         <div class="app-header">
                             <picture><source srcset="https://sanescan.saneapps.com/assets/app-icon.webp?v=20261128" type="image/webp"><img src="https://sanescan.saneapps.com/assets/app-icon.png?v=20261128" alt="SaneScan" class="app-icon" width="56" height="56" loading="lazy" decoding="async"></picture>
                             <span class="app-name">SaneScan</span>
-                            <span class="app-status live">Free</span>
+                            <span class="app-status live">Free to start</span>
                         </div>
-                        <p class="app-desc">Private document scanner for iPhone and iPad. On-device OCR and searchable PDF export, with no account and no SaneApps cloud upload. Free to download and MIT licensed.</p>
+                        <p class="app-desc">Turn receipts into searchable PDFs on iPhone or iPad. Includes 10 free scans a month.</p>
                         <div class="app-links">
                             <a href="https://sanescan.saneapps.com">Get SaneScan &rarr;</a>
                         </div>
@@ -796,7 +804,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                             <span class="app-name">Via Patrum</span>
                             <span class="app-status live">Live</span>
                         </div>
-                        <p class="app-desc">The Church Fathers in modern English translations, on the web and on iPhone and iPad. Read offline in the app, listen with read‑along highlighting, and search every work. Free, no account.</p>
+                        <p class="app-desc">Read and listen to the Church Fathers in modern English on the web, iPhone and iPad.</p>
                         <div class="app-links">
                             <a href="https://viapatrum.org">Get Via Patrum &rarr;</a>
                             <a href="https://www.youtube.com/@viapatrums" onclick="event.stopPropagation()">Watch on YouTube &rarr;</a>
@@ -809,7 +817,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                             <span class="app-name">SaneCite</span>
                             <span class="app-status live">Live</span>
                         </div>
-                        <p class="app-desc">The open-source citation checker. SaneCite audits how retracted research keeps getting cited years after retraction, with live results, published methods and a right of reply for named authors.</p>
+                        <p class="app-desc">Check citations against retraction records and explore the published methodology.</p>
                         <div class="app-links">
                             <a href="https://sanecite.com">Visit SaneCite &rarr;</a>
                         </div>
@@ -858,32 +866,10 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                         </div>
                     </div>
                 </div><a class="btn btn-ghost" href="#story">Why I build them</a></div>
-        <section class="social-proof">
-            <div class="container">
-                <div class="seen-on reveal">
-                    <p class="seen-label">As featured on</p>
-                    <div class="seen-logos">
-                        <a href="https://launchigniter.com" target="_blank" rel="noopener" class="seen-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                            Launch Igniter
-                        </a>
-                        <a href="https://www.reddit.com/r/macapps/" target="_blank" rel="noopener" class="seen-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                            Reddit r/macapps
-                        </a>
-                        <a href="https://macnerd.substack.com" target="_blank" rel="noopener" class="seen-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                            Mac Nerd Newsletter
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <section id="story" aria-labelledby="story-title">
             <div class="container story">
                 <div>
-                    <p class="eyebrow reveal"><span class="part">1</span>Why I build these</p>
                     <h2 id="story-title" class="reveal">I wanted Mac tools I could trust. So I built them.</h2>
                     <p class="reveal">I'm one independent developer. No investors. No board. No plans to sell out.</p>
                     <p class="reveal">So much software runs on fear. It watches you, rents itself back to you every month, then gets abandoned. I wanted the opposite on my own Mac: tools that keep my data on my device, cost once and stay maintained.</p>
@@ -902,36 +888,10 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
             </div>
         </section>
 
-        <!-- For your Mac -->
-        <section class="bundle-section" aria-label="SaneApps Everything Bundle">
-            <div class="container">
-                <p class="eyebrow reveal"><span class="part">3</span>One key for three Mac apps</p>
-                <div class="bundle-card reveal">
-                    <div>
-                        <div class="bundle-icons">
-                            <img src="icons/saneclip-icon.png" alt="SaneClip" width="58" height="58" loading="lazy" decoding="async"><img src="icons/saneclick-icon.png" alt="SaneClick" width="58" height="58" loading="lazy" decoding="async"><img src="icons/sanehosts-icon.png" alt="SaneHosts" width="58" height="58" loading="lazy" decoding="async">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2m-4 4 3 3m-6 0 2.5 2.5"/></svg>
-                        </div>
-                        <h2>Three Mac apps. $34.99 once.</h2>
-                        <p>One license key unlocks Pro in SaneClip, SaneClick and SaneHosts. SaneSales and SaneVideo are free for everyone.</p>
-                        <div class="bundle-actions">
-                            <a class="bundle-button" href="https://go.saneapps.com/buy/bundle?ref=saneapps-home">Get the bundle</a>
-                            <a class="bundle-link" href="/bundle">See what is included &rarr;</a>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="bundle-price">$34.99</div>
-                        <p>One-time purchase. No subscription.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <section id="voices" aria-labelledby="voices-title">
             <div class="container">
-                <p class="eyebrow reveal"><span class="part">4</span>What people say</p>
-                <h2 id="voices-title" class="reveal">Don't take my word for it</h2>
-                <p class="sub reveal">Real words from customers and users, sent by email and posted on X and GitHub.</p>
+                <h2 id="voices-title" class="reveal">What customers say</h2>
             </div>
             <div class="voices reveal" role="group" aria-label="What people say about SaneApps">
                 <div class="voices-track">
@@ -978,7 +938,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                             <span class="app-name">License Kit</span>
                             <span class="app-status live">For developers</span>
                         </div>
-                        <p class="app-desc">Sell software through Lemon Squeezy? It shuts down on 31 March 2027. This license server answers like its License API, so your customers keep their keys. One-time purchase.</p>
+                        <p class="app-desc">Move existing Lemon Squeezy keys to a license server you run on Cloudflare. $79 once.</p>
                         <div class="app-links">
                             <a href="/license-kit/">See the License Kit &rarr;</a>
                         </div>
@@ -987,34 +947,9 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
             </div>
         </section>
 
-        <section class="philosophy">
-            <div class="container">
-                <p class="eyebrow reveal">The Sane promise</p>
-                <h2 class="section-title reveal">Built for a Sound Mind</h2>
-                <p class="philosophy-quote reveal">"For God has not given us a spirit of fear, but of power and of love and of a sound mind." · 2 Timothy 1:7</p>
-                <div class="philosophy-grid">
-                    <div class="philosophy-card reveal">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-                        <h3>Power</h3>
-                        <p>Your data stays on your device. No cloud lock-in. No spying. You're in control.</p>
-                    </div>
-                    <div class="philosophy-card reveal" style="--d: 0.1s">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                        <h3>Love</h3>
-                        <p>Built to serve, not extract. No dark patterns. No manipulation. Just useful software.</p>
-                    </div>
-                    <div class="philosophy-card reveal" style="--d: 0.2s">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>
-                        <h3>Sound Mind</h3>
-                        <p>Clean, calm interfaces. No clutter, no anxiety. Software that helps you focus.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <section class="faq-section" id="faq">
             <div class="container">
-                <p class="eyebrow reveal">Questions</p>
                 <h2 class="section-title reveal">Common Questions</h2>
                 <div class="faq-grid reveal">
                     <details class="faq-item" open>
@@ -1041,24 +976,10 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
             </div>
         </section>
 
-        <section class="sustainability">
-            <div class="container">
-                <div class="sustainability-card reveal">
-                    <h2>Transparent Code <em>+</em> Sustainable</h2>
-                    <div class="sustainability-body">
-                        <p>Great tools die when nobody funds them. These won't. A fair one-time price pays for real maintenance, real support and every new macOS, so the apps you rely on keep working.</p>
-                        <p>Nothing is hidden. Audit the code on <a href="https://github.com/sane-apps" style="color: var(--accent);">GitHub</a>, build from source where available, or use the signed release from each product page. SaneClip, SaneClick and SaneHosts include every feature free for 14 days, then a one-time purchase supports continued development. SaneSales, SaneScan and SaneVideo are free.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
 
         <section class="support-section">
+        <details class="container" style="text-align:center"><summary style="cursor:pointer;padding:14px">Support the project</summary>
             <div class="container">
-                <p class="verse reveal" style="margin: 0 auto 24px;">"The worker is worthy of his wages." · 1 Timothy 5:18</p>
-                <h2 class="section-title reveal">Support the Project</h2>
-                <p class="support-text reveal">No Big Tech. No investors. No ads. Just one developer building tools that respect people.</p>
-                <p class="support-text reveal">Thank you. · Mr. Sane</p>
                 <a href="https://github.com/sponsors/MrSaneApps" class="sponsor-button">
                     <svg stroke="#5CE8FF" stroke-width="1.5" height="16" viewBox="0 0 24 24" width="16" fill="#5CE8FF" aria-hidden="true">
                         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
@@ -1097,6 +1018,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                     </details>
                 </div>
             </div>
+        </details>
         </section>
 
         <script>
@@ -1290,7 +1212,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
 <!-- conversion pass 12 Dec 2026: sticky call to action (see SaneProcess outputs/conversion-pass-20261212) -->
 <div class="sane-sticky-cta" id="sane-sticky-cta" role="region" aria-label="Get SaneApps Bundle" aria-hidden="true">
   <div class="sane-sticky-cta__text"><strong>SaneApps Bundle</strong> <span>SaneClip, SaneClick and SaneHosts for $34.99 once.</span></div>
-  <div class="sane-sticky-cta__actions"><a class="sane-sticky-cta__btn" href="https://go.saneapps.com/buy/bundle?ref=saneapps-sticky">Get the bundle</a></div>
+  <div class="sane-sticky-cta__actions"><a class="sane-sticky-cta__btn" href="https://go.saneapps.com/buy/bundle?ref=saneapps-sticky">Buy bundle · $34.99</a></div>
 </div>
 <style>
 .sane-sticky-cta{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:9000;display:flex;align-items:center;gap:16px;max-width:min(860px,calc(100% - 24px));width:max-content;padding:10px 12px 10px 18px;border-radius:14px;background:rgba(20,22,30,.92);color:#f4f5f8;box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:500 14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:transform .35s ease,opacity .35s ease;opacity:0}

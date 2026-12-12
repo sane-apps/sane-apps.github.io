@@ -404,7 +404,6 @@ td code {white-space:nowrap}
                 <a href="#tested">The proof</a>
                 <a href="#how">How it works</a>
                 <a href="#faq">Questions</a>
-                <a href="https://github.com/sane-apps">GitHub</a>
                 <a class="pill" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-nav">Get the kit</a>
             </nav>
         </div>
@@ -416,13 +415,13 @@ td code {white-space:nowrap}
             <div class="wrap hero-grid">
                 <div>
                     <p class="chip rv"><span class="pulse" aria-hidden="true"></span><span>Lemon Squeezy switches off <b id="countdown">on 31 March 2027</b></span></p>
-                    <h1 id="headline" class="rv" style="--d: 0.08s">Bring <em>Sanity</em> to your License Keys</h1>
-                    <p class="lead rv" style="--d: 0.16s">I sell Mac apps through Lemon Squeezy. It closes on 31 March 2027, and my 501 license keys weren't coming along to Stripe. So I built a small server that answers exactly like Lemon Squeezy's License API. Now it's a kit you can run too: change one address in your app, and your customers keep the keys they already have.</p>
+                    <h1 id="headline" class="rv" style="--d: 0.08s">Keep your license keys working</h1>
+                    <p class="lead rv" style="--d: 0.16s">Move your Lemon Squeezy keys to a server you run on Cloudflare. Your customers keep their keys and activations.</p>
                     <div class="cta-row rv" style="--d: 0.24s">
-                        <a class="btn btn-main" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-hero">Get the kit <span>$79</span></a>
+                        <a class="btn btn-main" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-hero">Buy License Kit <span>$79</span></a>
                         <a class="btn btn-ghost" href="#how">See how it works</a>
                     </div>
-                    <p class="small rv" style="--d: 0.3s">Pay once. Full source code. Your key and the download arrive by email within a minute.</p>
+                    <p class="small rv" style="--d: 0.3s">Pay once for the source code and setup guide. Your key and download arrive by email.</p>
                     <p class="small"><a href="/leaving-lemon-squeezy">Leaving Lemon Squeezy? Read the free migration guide →</a></p>
                 </div>
 
@@ -503,7 +502,7 @@ HTTP 200
                     <div class="proof-grid">
                         <div>
                             <p class="eyebrow"><span class="part">3</span> What I built</p>
-                            <h2 id="tested-title">So I built my own, and tested it key by key</h2>
+                            <h2 id="tested-title">How the replies compared</h2>
                             <p class="big" aria-label="506 of 506 replies identical"><span id="count">506</span><small> of 506</small></p>
                             <p><strong>live replies identical.</strong> I loaded my own store's keys into the kit and compared every reply with Lemon Squeezy's live License API: status code and every field.</p>
                             <div class="tally">
@@ -526,8 +525,7 @@ HTTP 200
         <section aria-labelledby="does">
             <div class="wrap two">
                 <div class="rv">
-                    <p class="eyebrow">What it does</p>
-                    <h2 id="does">The whole job, and nothing extra</h2>
+                    <h2 id="does">How the server handles keys</h2>
                     <ul class="tick">
                         <li><strong>Keeps existing keys working.</strong> Imported keys answer with the same store, product, variant, order and customer numbers as before.</li>
                         <li><strong>Issues new keys.</strong> When Stripe reports a paid checkout, the server saves a key and emails it. Refunds and disputes follow the rules in Lemon Squeezy's guide: a full refund expires the key, and a dispute disables it until it ends in your favour.</li>
@@ -537,8 +535,7 @@ HTTP 200
                     </ul>
                 </div>
                 <div class="rv" style="--d: 0.12s" id="not">
-                    <p class="eyebrow">Built for one job</p>
-                    <h2>Does one thing. Does it right.</h2>
+                    <h2>Is it right for your store?</h2>
                     <ul class="tick">
                         <li><strong>Made for apps you sell once.</strong> One-time purchases are the whole focus. Keys from a Lemon Squeezy subscription still come across with their expiry date and work until then.</li>
                         <li><strong>No dashboard to learn.</strong> Find, issue, disable or resend a key with one web call each. The setup guide lists every one.</li>
@@ -554,7 +551,7 @@ HTTP 200
         <section id="how" aria-labelledby="how-title">
             <div class="wrap">
                 <p class="eyebrow rv"><span class="part">4</span> Now it's yours</p>
-                <h2 id="how-title" class="rv">The same four steps, for your store</h2>
+                <h2 id="how-title" class="rv">Move your keys in four steps</h2>
                 <p class="sub rv">Click through them. The tools only read from Lemon Squeezy: they change and delete nothing there. The numbers below are from my own store.</p>
                 <div class="steps">
                     <div class="step-list rv" role="tablist" aria-label="The four steps">
@@ -581,8 +578,7 @@ Saved in private/ls-export. Next: node tools/build-import.mjs
 
         <section aria-labelledby="differs">
             <div class="wrap">
-                <p class="eyebrow rv">Better than the original</p>
-                <h2 id="differs" class="rv">Where it beats Lemon Squeezy, on purpose</h2>
+                <h2 id="differs" class="rv">How the two servers differ</h2>
                 <div class="table-wrap rv">
                     <table>
                         <thead><tr><th scope="col"></th><th scope="col">Lemon Squeezy</th><th scope="col">License Kit</th></tr></thead>
@@ -597,37 +593,10 @@ Saved in private/ls-export. Next: node tools/build-import.mjs
             </div>
         </section>
 
-        <section id="trust" aria-labelledby="trust-title">
-            <div class="wrap">
-                <p class="eyebrow rv">Who you are buying from</p>
-                <h2 id="trust-title" class="rv">One developer, and people who use my apps</h2>
-                <p class="sub rv">Real words from customers and users of my Mac apps, sent by email and posted on X and GitHub. License Kit comes from the same developer, built with the same care.</p>
-            </div>
-            <div class="voices rv" role="group" aria-label="What people say about SaneApps">
-                <div class="voices-track">
-                        <figure class="voice"><blockquote>"The app and setup are extremely polished and professional, the best on the market by far."</blockquote><figcaption><strong>Glenn C.</strong> by email</figcaption></figure>
-                        <figure class="voice"><blockquote>"We all appreciate your rapid attention to all these recent concerns."</blockquote><figcaption><strong>MartySkinner</strong> on GitHub</figcaption></figure>
-                        <figure class="voice"><blockquote>"Checkout was perfect and the app is nicely done and getting even better. Congrats on the great work."</blockquote><figcaption><strong>Steven B.</strong> by email</figcaption></figure>
-                        <figure class="voice"><blockquote>"That's why I love independent developers…"</blockquote><figcaption><strong>Martin S.</strong> by email</figcaption></figure>
-                        <figure class="voice"><blockquote>"I really think your app deserves much more recognition. I'm rooting for you!"</blockquote><figcaption><strong>@3ryooo</strong> on X</figcaption></figure>
-                        <figure class="voice"><blockquote>"Actually local and no telemetry is the only way to do this, cool, will check it."</blockquote><figcaption><strong>@manuotel</strong> on X</figcaption></figure>
-                        <figure class="voice" aria-hidden="true"><blockquote>"The app and setup are extremely polished and professional, the best on the market by far."</blockquote><figcaption><strong>Glenn C.</strong> by email</figcaption></figure>
-                        <figure class="voice" aria-hidden="true"><blockquote>"We all appreciate your rapid attention to all these recent concerns."</blockquote><figcaption><strong>MartySkinner</strong> on GitHub</figcaption></figure>
-                        <figure class="voice" aria-hidden="true"><blockquote>"Checkout was perfect and the app is nicely done and getting even better. Congrats on the great work."</blockquote><figcaption><strong>Steven B.</strong> by email</figcaption></figure>
-                        <figure class="voice" aria-hidden="true"><blockquote>"That's why I love independent developers…"</blockquote><figcaption><strong>Martin S.</strong> by email</figcaption></figure>
-                        <figure class="voice" aria-hidden="true"><blockquote>"I really think your app deserves much more recognition. I'm rooting for you!"</blockquote><figcaption><strong>@3ryooo</strong> on X</figcaption></figure>
-                        <figure class="voice" aria-hidden="true"><blockquote>"Actually local and no telemetry is the only way to do this, cool, will check it."</blockquote><figcaption><strong>@manuotel</strong> on X</figcaption></figure>
-                </div>
-            </div>
-            <div class="wrap">
-                <p class="fine rv">Most of these also appear on <a href="https://saneclick.com">saneclick.com</a>, <a href="https://sanehosts.com">sanehosts.com</a>, <a href="https://sanesales.com">sanesales.com</a> and <a href="https://sanebar.com">sanebar.com</a>. All my apps: <a href="/">saneapps.com</a>.</p>
-            </div>
-        </section>
 
         <section id="promise" aria-labelledby="promise-title">
             <div class="wrap">
-                <p class="eyebrow rv">The Sane promise</p>
-                <h2 id="promise-title" class="rv">Built the way I'd want it sold to me</h2>
+                <h2 id="promise-title" class="rv">What you own</h2>
                 <div class="promise">
                     <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><h3>Yours, on your account</h3><p>It runs in your own Cloudflare account. Your customers' names, emails and keys stay in your database. I never receive them.</p></div>
                     <div class="rv" style="--d: 0.1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.2-9A5.2 5.2 0 0112 6.6 5.2 5.2 0 0121.2 12C19 16.400 12 21 12 21z"/></svg><h3>Pay once</h3><p>$79, one time. No subscription and no share of your sales. You get the full source code and may change it for your own products.</p></div>
@@ -639,8 +608,7 @@ Saved in private/ls-export. Next: node tools/build-import.mjs
 
         <section id="faq" aria-labelledby="faq-title">
             <div class="wrap">
-                <p class="eyebrow rv">Questions</p>
-                <h2 id="faq-title" class="rv">Asked before you ask</h2>
+                <h2 id="faq-title" class="rv">Migration questions</h2>
                 <div class="rv">
                     <details><summary>Will the Lemon Squeezy License API keep working after 31 March 2027?</summary><p>No. Lemon Squeezy's digital fulfillment guide says that after March 31, 2027, license keys, files and links hosted on Lemon Squeezy will become inaccessible, and it names the License API among them. Stripe Managed Payments does not deliver license keys.</p></details>
                     <details><summary>Do my customers need new license keys?</summary><p>No. The import keeps every key's exact text, its id numbers, its activation limit, its expiry date and its existing activations. An app that stored an activation id keeps using it.</p></details>
@@ -658,9 +626,9 @@ Saved in private/ls-export. Next: node tools/build-import.mjs
         <section aria-label="Get the kit">
             <div class="wrap">
                 <div class="final rv">
-                    <h2>Move your keys while it's still a calm job</h2>
+                    <h2>Get License Kit</h2>
                     <p class="sub"><span id="countdown-2">Lemon Squeezy shuts down on 31 March 2027.</span> $79 once. Your key and the download arrive by email within a minute.</p>
-                    <a class="btn btn-main" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-footer">Get the kit <span>$79</span></a>
+                    <a class="btn btn-main" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-footer">Buy License Kit <span>$79</span></a>
                     <p class="small" style="margin-top: 18px;">Questions before you buy? Write to me: <a href="mailto:hi@saneapps.com">hi@saneapps.com</a></p>
                 </div>
                 <p class="fine rv">Lemon Squeezy, Stripe, Cloudflare and Resend are names of their owners. SaneApps License Kit is not made, endorsed or supported by any of them. The kit is provided as it is, under the license terms included with it.</p>
