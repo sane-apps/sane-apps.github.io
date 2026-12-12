@@ -388,6 +388,20 @@ td code {white-space:nowrap}
 }
 
 </style>
+<style>
+section:not(.hero) {padding:26px 0}
+.hero {padding-bottom:34px}
+.chapter > summary {font-size:1.1rem;font-weight:700}
+.chapter > section > .wrap {padding:0}
+@media(max-width:640px) {
+    .lights {grid-template-columns:repeat(23,1fr);gap:3px}
+    .proof-grid {gap:18px}
+    .final {padding:28px 14px}
+    .chapter > summary {font-size:1rem;padding-block:14px}
+    .hero {padding-top:90px;padding-bottom:12px}
+    section:not(.hero) {padding:14px 0}
+}
+</style>
 </head>
 <body>
     <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -404,7 +418,7 @@ td code {white-space:nowrap}
                 <a href="#tested">The proof</a>
                 <a href="#how">How it works</a>
                 <a href="#faq">Questions</a>
-                <a class="pill" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-nav">Get the kit</a>
+                <a class="pill" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-nav">Buy · $79</a>
             </nav>
         </div>
         <div class="progress" id="progress" aria-hidden="true"></div>
@@ -471,6 +485,8 @@ HTTP 200
             </div>
         </section>
 
+        <details class="wrap chapter">
+            <summary>Why I moved my keys and what else I tried</summary>
         <section aria-labelledby="problem">
             <div class="wrap">
                 <p class="eyebrow rv"><span class="part">1</span> My problem</p>
@@ -495,6 +511,7 @@ HTTP 200
                 </div>
             </div>
         </section>
+        </details>
 
         <section id="tested" aria-labelledby="tested-title">
             <div class="wrap">
@@ -522,6 +539,8 @@ HTTP 200
             </div>
         </section>
 
+        <details class="wrap chapter">
+            <summary>What the server supports</summary>
         <section aria-labelledby="does">
             <div class="wrap two">
                 <div class="rv">
@@ -547,7 +566,10 @@ HTTP 200
                 </div>
             </div>
         </section>
+        </details>
 
+        <details class="wrap chapter">
+            <summary>Move your keys in four steps</summary>
         <section id="how" aria-labelledby="how-title">
             <div class="wrap">
                 <p class="eyebrow rv"><span class="part">4</span> Now it's yours</p>
@@ -575,7 +597,10 @@ Saved in private/ls-export. Next: node tools/build-import.mjs
                 </div>
             </div>
         </section>
+        </details>
 
+        <details class="wrap chapter">
+            <summary>Server differences and ownership</summary>
         <section aria-labelledby="differs">
             <div class="wrap">
                 <h2 id="differs" class="rv">How the two servers differ</h2>
@@ -605,7 +630,10 @@ Saved in private/ls-export. Next: node tools/build-import.mjs
                 <p class="verse rv">"For God has not given us a spirit of fear, but of power and of love and of a sound mind." 2 Timothy 1:7</p>
             </div>
         </section>
+        </details>
 
+        <details class="wrap chapter">
+            <summary>Migration questions</summary>
         <section id="faq" aria-labelledby="faq-title">
             <div class="wrap">
                 <h2 id="faq-title" class="rv">Migration questions</h2>
@@ -622,11 +650,12 @@ Saved in private/ls-export. Next: node tools/build-import.mjs
                 </div>
             </div>
         </section>
+        </details>
 
-        <section aria-label="Get the kit">
+        <section aria-label="Buy License Kit">
             <div class="wrap">
                 <div class="final rv">
-                    <h2>Get License Kit</h2>
+                    <h2>Buy License Kit</h2>
                     <p class="sub"><span id="countdown-2">Lemon Squeezy shuts down on 31 March 2027.</span> $79 once. Your key and the download arrive by email within a minute.</p>
                     <a class="btn btn-main" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-footer">Buy License Kit <span>$79</span></a>
                     <p class="small" style="margin-top: 18px;">Questions before you buy? Write to me: <a href="mailto:hi@saneapps.com">hi@saneapps.com</a></p>
@@ -635,6 +664,18 @@ Saved in private/ls-export. Next: node tools/build-import.mjs
             </div>
         </section>
     </main>
+    <script>
+        function revealChapter() {
+            const target = document.getElementById(location.hash.slice(1));
+            const chapter = target?.closest('.chapter');
+            if (chapter) {
+                chapter.open = true;
+                target.scrollIntoView();
+            }
+        }
+        window.addEventListener('hashchange', revealChapter);
+        revealChapter();
+    </script>
 
     <footer>
         <div class="wrap">

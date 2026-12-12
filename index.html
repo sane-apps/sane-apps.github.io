@@ -186,10 +186,10 @@
             },
             {
                 "@type": "Question",
-                "name": "What happens after I pay with crypto?",
+                "name": "Can I buy an app with crypto?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Send your payment, then email hi@saneapps.com with the transaction ID or screenshot and the app you want. I verify it and reply with your download details."
+                    "text": "If Stripe shows Crypto at checkout, select it there and follow the payment instructions."
                 }
             },
             {
@@ -388,17 +388,6 @@
         .bundle-link:hover { text-decoration: underline; }
         .bundle-price { font-size: clamp(3rem, 6vw, 4.4rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-bottom: 8px; }
 
-        /* What people say */
-        .voices { overflow: hidden; padding: 6px 0 4px; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-        .voices-track { display: flex; gap: 18px; width: max-content; animation: voices 80s linear infinite; }
-        .voices:hover .voices-track, .voices:focus-within .voices-track { animation-play-state: paused; }
-        @keyframes voices { to { transform: translateX(calc(-50% - 9px)); } }
-        .voice { flex: none; width: min(340px, 78vw); padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: transform 0.3s, border-color 0.3s; }
-        .voice:hover { transform: translateY(-5px); border-color: rgba(92, 232, 255, 0.5); }
-        .voice blockquote { font-family: 'Playfair Display', Georgia, serif; font-size: 1.16rem; line-height: 1.4; }
-        .voice figcaption { font-size: 0.92rem; }
-        .voice figcaption strong { color: var(--accent); }
-        .fine { font-size: 0.9rem; margin-top: 22px; }
 
         /* Sound Mind promise */
         .philosophy-quote, .verse { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.24rem; max-width: 760px; }
@@ -425,24 +414,6 @@
         .sustainability-card { padding: 40px; border-radius: 24px; border: 1px solid var(--line); background: var(--panel); }
         .sustainability-card h2 em { color: var(--accent); font-style: normal; }
         .sustainability-body { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; font-size: 1.06rem; }
-
-        /* Support */
-        .support-section { text-align: center; }
-        .support-section h2 { margin-left: auto; margin-right: auto; }
-        .support-text { font-size: 1.1rem; margin-bottom: 10px; }
-        .sponsor-button { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; margin-top: 16px; padding: 0 24px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--ink); font-weight: 700; text-decoration: none; transition: transform 0.2s, background 0.2s, border-color 0.2s; }
-        .sponsor-button:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.12); border-color: rgba(92, 232, 255, 0.5); }
-        .sponsor-button svg { transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
-        .sponsor-button:hover svg { transform: scale(1.35); }
-        .crypto-grid { display: grid;grid-template-columns:minmax(0,1fr); gap: 10px; max-width: 620px; margin: 0 auto; }
-        .crypto-item { min-width:0; display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; text-align: left; transition: transform 0.2s, border-color 0.2s, opacity 0.2s; }
-        .crypto-item:hover { transform: translateY(-2px); border-color: rgba(92, 232, 255, 0.5); }
-        .crypto-label { flex: none; width: 44px; font-weight: 800; color: var(--accent); }
-        .crypto-addr { font-size: 0.82rem; }
-        .crypto-how { max-width: 620px; margin: 24px auto 0; text-align: left; font-size: 0.95rem; }
-        .crypto-how ol { margin: 8px 0 0 20px; }
-        .crypto-faq { max-width: 620px; margin: 16px auto 0; text-align: left; }
-        .crypto-faq summary { font-weight: 700; }
 
         footer { border-top: 1px solid var(--line-soft); padding: 40px 0 56px; text-align: center; font-size: 0.92rem; }
         .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; }
@@ -483,7 +454,6 @@
             .stat { padding: 20px 16px; }
             .fix { flex-direction: column; align-items: stretch; }
             .fix a { justify-content: center; }
-            .crypto-addr { font-size: 0.68rem; }
             .menu li { font-size: 0.82rem; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -494,8 +464,6 @@
             .wave i.g { display: none; }
             .menu li.pick { background: var(--accent); color: #031014; font-weight: 700; }
             .mac { transform: none; }
-            .voices { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
-            .voices-track [aria-hidden] { display: none; }
         }
     </style>
 <style>
@@ -518,11 +486,11 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
 #top .btn-main {background:#ff7a66;color:#0c0d22;box-shadow:none}
 #mac {scroll-margin-top:96px}
 #top .cta-row {gap:10px}
-#top .demo-link {grid-column:2;grid-row:1 / 3}
+#dave .demo-link {grid-column:2;grid-row:1 / 3}
 #top .trust-badges {align-self:start}
 #top .hero-copy {align-self:end}
-#top .demo-link {display:block;border-radius:16px;overflow:hidden;background:#1e2c59;color:#fff;text-decoration:none}
-#top .demo-link {position:relative}
+#dave .demo-link {display:block;border-radius:16px;overflow:hidden;background:#1e2c59;color:#fff;text-decoration:none}
+#dave .demo-link {position:relative}
 .demo-link video {display:block;width:100%;height:auto;aspect-ratio:16/9}
 .demo-caption:not([hidden]) {display:flex;position:absolute;inset:0;width:100%;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:4%;gap:6px;background:linear-gradient(transparent 32%,rgba(9,16,36,.8));text-shadow:0 2px 5px #000;color:white;border:0;font:700 clamp(16px,2vw,26px)/1.3 system-ui;cursor:pointer}
 .demo-caption span {display:grid;place-items:center;padding-left:4px;background:#62f8ff;color:#0c0d22;border-radius:50%;width:clamp(52px,6vw,84px);aspect-ratio:1}
@@ -540,7 +508,7 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
 @media(max-width:940px){
     #top {padding:96px 0 28px}
     #top .hero-grid {grid-template-columns:minmax(0,1fr);padding:0 16px;max-width:692px;row-gap:20px}
-    #top .demo-link {grid-column:1;grid-row:2}
+    #dave .demo-link {grid-column:1;grid-row:2}
     #top .tagline {max-width:none;margin:14px 0}
     #top .btn {padding:0 14px}
     #top .cta-row {margin:0}
@@ -549,7 +517,7 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
     .demo-caption {font-size:15px}
 }
 @media(max-width:600px) and (orientation:portrait){
-    #top .demo-link{width:min(100%,40svh);margin:auto}
+    #dave .demo-link{width:min(100%,40svh);margin:auto}
     .demo-link video{aspect-ratio:9/16}
     .demo-caption:not([hidden]){flex-direction:row;align-items:flex-start;justify-content:center;font-size:clamp(13px,3.9vw,16px);line-height:44px;padding:5px 4px 0;gap:6px;background:linear-gradient(#071329f5 3%,transparent 20%)}
     .demo-caption span{width:44px;flex-shrink:0}
@@ -560,9 +528,9 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
     #top .btn{padding:0 12px;font-size:15px}
 }
 </style><style>
-#top .film-script{grid-column:1 / -1;display:block;text-align:left;font-size:16px;line-height:1.55;border:0;background:none;padding:0;min-width:0}
-#top .film-script summary{display:list-item;width:fit-content;cursor:pointer;color:#78edff;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
-#top .film-script p{max-width:62ch;margin:0 0 14px;color:#dde9ff}
+#dave .film-script{grid-column:1 / -1;display:block;text-align:left;font-size:16px;line-height:1.55;border:0;background:none;padding:0;min-width:0}
+#dave .film-script summary{display:list-item;width:fit-content;cursor:pointer;color:#78edff;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+#dave .film-script p{max-width:62ch;margin:0 0 14px;color:#dde9ff}
 #top .demo-caption small{font-weight:600;font-size:15px;color:#c7faff}
 @media(max-width:600px) and (orientation:portrait){#top .demo-caption small{display:none}}
 </style>
@@ -579,11 +547,40 @@ html {scroll-padding-bottom:110px}
 @media(max-width:440px){#sane-sticky-cta .sane-sticky-cta__text{display:none}#sane-sticky-cta .sane-sticky-cta__actions{flex:1;justify-content:space-evenly;font-size:14px}}
 @media(max-height:420px){#sane-sticky-cta{display:none}}
 
-.crypto-addr {display:block;max-width:100%;overflow-x:auto;white-space:nowrap;word-break:normal}
-img.crypto-logo {object-fit:contain}
 a[data-cta="cross_sell_saneapps_hub"],.hero a[href*="ref=website-hero"]:not(.btn),a.logo-family {display:inline-flex;align-items:center;min-height:28px}
 
 header nav a {display:inline-flex;align-items:center;min-height:32px}
+</style>
+<style>
+#top .hero-grid {display:block;text-align:center;max-width:920px}
+#top h1,#top .tagline {margin-inline:auto}
+#top .cta-row {justify-content:center;margin-bottom:0}
+#top {padding-bottom:32px}
+#dave .demo-link {max-width:680px;margin-inline:auto}
+.extras summary {font-weight:700}
+.apps-section,.apps-section.first,.tools-section,.faq-section,.bundle-section {padding:24px 0}
+.app-card {gap:10px;padding:20px}
+.app-links a {display:flex;align-items:center;min-height:36px}
+@media(max-width:640px){
+    .app-card {gap:6px;padding:14px}
+    .app-icon {width:36px;height:36px}
+    .app-header {gap:8px;flex-wrap:wrap}
+    .app-name {font-size:1.12rem}
+    .app-desc {font-size:.94rem;line-height:1.4}
+    .app-status {letter-spacing:normal;font-size:.68rem}
+    .apps-grid,.tools-grid {gap:10px}
+    .bundle-card {padding:20px;gap:12px}
+    .bundle-icons {display:none}
+    .bundle-card h2 {font-size:1.5rem;margin-bottom:8px}
+    .bundle-card p {font-size:1rem}
+    .bundle-price {font-size:2rem}
+    .bundle-actions {margin-top:14px;gap:10px}
+    .bundle-button {min-height:44px}
+    .apps-section,.apps-section.first,.tools-section,.bundle-section {padding-block:14px}
+    .extras summary {padding-block:14px}
+    footer {padding:24px 0}
+    .section-title {font-size:1.6rem;margin-bottom:14px}
+}
 </style>
 </head>
 <body>
@@ -600,11 +597,11 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
 
             <!-- Desktop Nav -->
             <nav>
-                <a href="#episodes">Dave’s stories</a>
+                <a href="/license-kit/">License Kit</a>
                 <a href="#apps">Apps</a>
                 <a href="/guides">Guides</a>
                 <a href="mailto:hi@saneapps.com">Contact</a>
-                <a href="/bundle" class="pill">Get the Bundle</a>
+                <a href="/bundle" class="pill">View bundle</a>
             </nav>
 
             <!-- Mobile Hamburger -->
@@ -619,7 +616,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
     <div id="mobileNav" class="mobile-nav">
         <button class="mobile-nav-close" onclick="toggleMobileNav()" aria-label="Close menu">&times;</button>
         <a href="#apps" onclick="toggleMobileNav()">Apps</a>
-        <a href="#episodes" onclick="toggleMobileNav()">Dave’s stories</a>
+        <a href="/license-kit/" onclick="toggleMobileNav()">License Kit</a>
         <a href="/bundle" onclick="toggleMobileNav()">Bundle</a>
         <a href="/guides" onclick="toggleMobileNav()">Guides</a>
         <a href="mailto:hi@saneapps.com" onclick="toggleMobileNav()">Contact</a>
@@ -627,15 +624,208 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
 
     <main>
         <section class="hero" id="top">
-            <div class="container hero-grid" id="dave">
+            <div class="container hero-grid">
                 <div class="hero-copy">
                     <h1>Private apps for Mac, iPhone and iPad</h1>
                     <p class="tagline">Find a copied link, convert photos in Finder or block trackers across your Mac.</p>
                     <div class="cta-row">
                         <a class="btn btn-main" href="#apps">Browse apps</a>
-                        <a class="btn btn-ghost" href="/bundle">3 Mac apps · $34.99</a>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section class="apps-section first" id="apps">
+            <div class="container">
+                <h2 class="section-title reveal">Choose an app</h2>
+                <div class="apps-grid">
+                    <!-- SaneClip -->
+                    <div class="app-card featured reveal" onclick="if (!event.target.closest('a')) window.location.href='https://saneclip.com'">
+                        <div class="app-header">
+                            <picture><source srcset="icons/saneclip-icon.webp" type="image/webp"><img src="icons/saneclip-icon.png" alt="SaneClip" class="app-icon" width="256" height="256" fetchpriority="high" decoding="async"></picture>
+                            <span class="app-name">SaneClip</span>
+                        </div>
+                        <p class="app-desc">Search clipboard history and lock it with Touch ID on Mac.<br><strong>14 days free, then $14.99 once</strong></p>
+                        <div class="app-links">
+                            <a href="https://go.saneapps.com/buy/saneclip?ref=saneapps-home">Buy SaneClip</a>
+                            <a href="https://saneclip.com">Details &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- SaneClick -->
+                    <div class="app-card featured reveal" onclick="if (!event.target.closest('a')) window.location.href='https://saneclick.com'">
+                        <div class="app-header">
+                            <img src="icons/saneclick-icon.png" alt="SaneClick" class="app-icon">
+                            <span class="app-name">SaneClick</span>
+                        </div>
+                        <p class="app-desc">Convert photos, resize files and run scripts with 62 Finder actions.<br><strong>14 days free, then $14.99 once</strong></p>
+                        <div class="app-links">
+                            <a href="https://go.saneapps.com/buy/saneclick?ref=saneapps-home">Buy SaneClick</a>
+                            <a href="https://saneclick.com">Details &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- SaneBar -->
+                    <div class="app-card featured reveal" onclick="if (!event.target.closest('a')) window.location.href='https://sanebar.com'">
+                        <div class="app-header">
+                            <img class="app-icon" src="icons/sanebar-icon.webp" alt="SaneBar Safari extension" width="256" height="256" loading="lazy">
+                            <span class="app-name">SaneBar</span>
+                        </div>
+                        <p class="app-desc">Hide Shorts and Reels in Safari on iPhone and iPad.<br><strong>$4.99 once</strong></p>
+                        <div class="app-links"><a href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">Buy SaneBar</a>
+                            <a href="https://sanebar.com">Details &rarr;</a></div>
+                    </div>
+
+                    <!-- SaneHosts -->
+                    <div class="app-card featured reveal" onclick="if (!event.target.closest('a')) window.location.href='https://sanehosts.com'">
+                        <div class="app-header">
+                            <picture><source srcset="icons/sanehosts-icon.webp" type="image/webp"><img src="icons/sanehosts-icon.png" alt="SaneHosts" class="app-icon" width="256" height="256" loading="lazy" decoding="async"></picture>
+                            <span class="app-name">SaneHosts</span>
+                        </div>
+                        <p class="app-desc">Block ads and trackers across Mac apps. Allow sites you trust.<br><strong>14 days free, then $14.99 once</strong></p>
+                        <div class="app-links">
+                            <a href="https://go.saneapps.com/buy/sanehosts?ref=saneapps-home">Buy SaneHosts</a>
+                            <a href="https://sanehosts.com">Details &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- SaneSales -->
+                    <div class="app-card featured reveal" onclick="if (!event.target.closest('a')) window.location.href='https://sanesales.com'">
+                        <div class="app-header">
+                            <picture><source srcset="icons/sanesales-icon.webp" type="image/webp"><img src="icons/sanesales-icon.png" alt="SaneSales" class="app-icon" width="256" height="256" loading="lazy" decoding="async"></picture>
+                            <span class="app-name">SaneSales</span>
+                            <span class="app-status live">Free</span>
+                        </div>
+                        <p class="app-desc">See Stripe, Gumroad and Lemon Squeezy sales on Mac, iPhone, iPad and Apple Watch.</p>
+                        <div class="app-links">
+                            <a href="https://sanesales.com/download">Download</a>
+                            <a href="https://sanesales.com">Details &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- SaneVideo -->
+                    <div class="app-card featured reveal" onclick="if (!event.target.closest('a')) window.location.href='https://sanevideo.com'">
+                        <div class="app-header">
+                            <img src="icons/sanevideo-icon.png" alt="SaneVideo" class="app-icon">
+                            <span class="app-name">SaneVideo</span>
+                            <span class="app-status live">Free</span>
+                        </div>
+                        <p class="app-desc">Record your screen and camera on Mac. Trim silence and filler words in one click.</p>
+                        <div class="app-links">
+                            <a href="https://sanevideo.com/download">Download</a>
+                            <a href="https://sanevideo.com">Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bundle-section" aria-label="SaneApps Everything Bundle">
+            <div class="container">
+                <div class="bundle-card reveal">
+                    <div>
+                        <div class="bundle-icons">
+                            <img src="icons/saneclip-icon.png" alt="SaneClip" width="58" height="58" loading="lazy" decoding="async"><img src="icons/saneclick-icon.png" alt="SaneClick" width="58" height="58" loading="lazy" decoding="async"><img src="icons/sanehosts-icon.png" alt="SaneHosts" width="58" height="58" loading="lazy" decoding="async">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2m-4 4 3 3m-6 0 2.5 2.5"/></svg>
+                        </div>
+                        <h2>Save $9.98 on three Mac apps</h2>
+                        <p>One key unlocks Pro in SaneClip, SaneClick and SaneHosts.</p>
+                        <div class="bundle-actions">
+                            <a class="bundle-button" href="https://go.saneapps.com/buy/bundle?ref=saneapps-home">Buy the bundle</a>
+                            <a class="bundle-link" href="/bundle">See what is included &rarr;</a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bundle-price">$34.99</div>
+                        <p>One-time purchase. No subscription.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="apps-section" aria-label="More apps and sites">
+            <div class="container">
+                <h2 class="section-title reveal">More apps and sites</h2>
+                <div class="apps-grid">
+                    <!-- SaneScan -->
+                    <div class="app-card featured reveal" onclick="if (!event.target.closest('a')) window.location.href='https://sanescan.saneapps.com'">
+                        <div class="app-header">
+                            <picture><source srcset="https://sanescan.saneapps.com/assets/app-icon.webp?v=20261128" type="image/webp"><img src="https://sanescan.saneapps.com/assets/app-icon.png?v=20261128" alt="SaneScan" class="app-icon" width="56" height="56" loading="lazy" decoding="async"></picture>
+                            <span class="app-name">SaneScan</span>
+                            <span class="app-status live">Free to start</span>
+                        </div>
+                        <p class="app-desc">Turn receipts into searchable PDFs on iPhone or iPad. Includes 10 free scans a month.</p>
+                        <div class="app-links">
+                            <a href="https://apps.apple.com/us/app/sanescan/id6770391054">App Store</a>
+                            <a href="https://sanescan.saneapps.com">Details &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Via Patrum -->
+                    <div class="app-card featured reveal" onclick="if (!event.target.closest('a')) window.location.href='https://viapatrum.org'">
+                        <div class="app-header">
+                            <span class="app-name">Via Patrum</span>
+                            <span class="app-status live">Live</span>
+                        </div>
+                        <p class="app-desc">Read and listen to the Church Fathers in modern English on the web, iPhone and iPad.</p>
+                        <div class="app-links">
+                            <a href="https://viapatrum.org">Get Via Patrum &rarr;</a>
+                            <a href="https://www.youtube.com/@viapatrums" onclick="event.stopPropagation()">Watch on YouTube &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- SaneCite -->
+                    <div class="app-card featured reveal" onclick="if (!event.target.closest('a')) window.location.href='https://sanecite.com'">
+                        <div class="app-header">
+                            <span class="app-name">SaneCite</span>
+                            <span class="app-status live">Live</span>
+                        </div>
+                        <p class="app-desc">Check citations against retraction records and explore the published methodology.</p>
+                        <div class="app-links">
+                            <a href="https://sanecite.com">Visit SaneCite &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+        <section class="tools-section">
+            <div class="container">
+                <h2 class="section-title reveal">Tools for sellers</h2>
+                <div class="tools-grid">
+                    <div class="app-card reveal" onclick="trackCta('lanatax_open', { source: 'free_tools' }); window.location.href='https://tax.saneapps.com/?ref=saneapps'">
+                        <div class="app-header">
+                            <div class="app-icon" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #13202a 0%, #0b1118 100%); color: var(--accent); font-size: 1.35rem; font-weight: 700;">LT</div>
+                            <span class="app-name">LanaTax</span>
+                            <span class="app-status live">Free</span>
+                        </div>
+                        <p class="app-desc">Free Solana tax export tool. Runs in your browser, keeps wallet data on your device, and exports CSV for Koinly or CoinLedger.</p>
+                        <div class="app-links">
+                            <a href="https://tax.saneapps.com/?ref=saneapps">Open LanaTax &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="app-card reveal" onclick="if (event.target.closest('a')) return; trackCta('license_kit_open', { source: 'side_tools' }); window.location.href='/license-kit/'">
+                        <div class="app-header">
+                            <div class="app-icon" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #13202a 0%, #0b1118 100%); color: var(--accent); font-size: 1.35rem; font-weight: 700;">LK</div>
+                            <span class="app-name">License Kit</span>
+                            <span class="app-status live">For developers</span>
+                        </div>
+                        <p class="app-desc">Move existing Lemon Squeezy keys to a license server you run on Cloudflare. $79 once.</p>
+                        <div class="app-links">
+                            <a href="https://go.saneapps.com/buy/license-kit?ref=saneapps-home">Buy License Kit</a>
+                            <a href="/license-kit/">Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <div class="container extras">
+            <details id="dave">
+                <summary id="episodes">Watch Dave’s stories</summary>
                 <div class="demo-link">
                     <video id="sane-film" width="1920" height="1080" playsinline preload="none" controls
                         poster="films/7273345b25/16x9.jpg" aria-label="Why Mr. Sane built seven apps for Dave and Grace, narrated by Mr. Sane with captions">
@@ -676,161 +866,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                         <p>Dave was juggling three sales dashboards. SaneSales puts Stripe, Gumroad and Lemon Squeezy in one app. His last video had sixty-one ums. SaneVideo cuts the pauses, and it never uploads a thing. SaneScan reads receipts on his phone, so now Dave can search the PDF for that toaster.</p>
                         <p>Grace has stopped asking about subscriptions, and they can finally focus on the important things. A little higher, Grace. There. Good humans. SaneClip, SaneClick and SaneHosts come in one bundle for $34.99, paid once. No subscriptions, and no spying.</p>
                     </details>
-            </div>
-        </section>
-
-        <section class="apps-section first" id="apps">
-            <div class="container">
-                <h2 class="section-title reveal">Choose an app</h2>
-                <div class="apps-grid">
-                    <!-- SaneClip -->
-                    <div class="app-card featured reveal" onclick="window.location.href='https://saneclip.com'">
-                        <div class="app-header">
-                            <picture><source srcset="icons/saneclip-icon.webp" type="image/webp"><img src="icons/saneclip-icon.png" alt="SaneClip" class="app-icon" width="256" height="256" fetchpriority="high" decoding="async"></picture>
-                            <span class="app-name">SaneClip</span>
-                        </div>
-                        <p class="app-desc">Search clipboard history and lock it with Touch ID on Mac.<br><strong>14 days free, then $14.99 once</strong></p>
-                        <div class="app-links">
-                            <a href="https://saneclip.com">Get SaneClip &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- SaneClick -->
-                    <div class="app-card featured reveal" onclick="window.location.href='https://saneclick.com'">
-                        <div class="app-header">
-                            <img src="icons/saneclick-icon.png" alt="SaneClick" class="app-icon">
-                            <span class="app-name">SaneClick</span>
-                        </div>
-                        <p class="app-desc">Convert photos, resize files and run scripts with 62 Finder actions.<br><strong>14 days free, then $14.99 once</strong></p>
-                        <div class="app-links">
-                            <a href="https://saneclick.com">Get SaneClick &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- SaneBar -->
-                    <div class="app-card featured reveal" onclick="window.location.href='https://sanebar.com'">
-                        <div class="app-header">
-                            <img class="app-icon" src="icons/sanebar-icon.webp" alt="SaneBar Safari extension" width="256" height="256" loading="lazy">
-                            <span class="app-name">SaneBar</span>
-                        </div>
-                        <p class="app-desc">Hide Shorts and Reels in Safari on iPhone and iPad.<br><strong>$4.99 once</strong></p>
-                        <div class="app-links"><a href="https://sanebar.com">Get SaneBar for Safari &rarr;</a></div>
-                    </div>
-
-                    <!-- SaneHosts -->
-                    <div class="app-card featured reveal" onclick="window.location.href='https://sanehosts.com'">
-                        <div class="app-header">
-                            <picture><source srcset="icons/sanehosts-icon.webp" type="image/webp"><img src="icons/sanehosts-icon.png" alt="SaneHosts" class="app-icon" width="256" height="256" loading="lazy" decoding="async"></picture>
-                            <span class="app-name">SaneHosts</span>
-                        </div>
-                        <p class="app-desc">Block ads and trackers across Mac apps. Allow sites you trust.<br><strong>14 days free, then $14.99 once</strong></p>
-                        <div class="app-links">
-                            <a href="https://sanehosts.com">Get SaneHosts &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- SaneSales -->
-                    <div class="app-card featured reveal" onclick="window.location.href='https://sanesales.com'">
-                        <div class="app-header">
-                            <picture><source srcset="icons/sanesales-icon.webp" type="image/webp"><img src="icons/sanesales-icon.png" alt="SaneSales" class="app-icon" width="256" height="256" loading="lazy" decoding="async"></picture>
-                            <span class="app-name">SaneSales</span>
-                            <span class="app-status live">Free</span>
-                        </div>
-                        <p class="app-desc">See Stripe, Gumroad and Lemon Squeezy sales on Mac, iPhone, iPad and Apple Watch.</p>
-                        <div class="app-links">
-                            <a href="https://sanesales.com">Get SaneSales &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- SaneVideo -->
-                    <div class="app-card featured reveal" onclick="window.location.href='https://sanevideo.com'">
-                        <div class="app-header">
-                            <img src="icons/sanevideo-icon.png" alt="SaneVideo" class="app-icon">
-                            <span class="app-name">SaneVideo</span>
-                            <span class="app-status live">Free</span>
-                        </div>
-                        <p class="app-desc">Record your screen and camera on Mac. Trim silence and filler words in one click.</p>
-                        <div class="app-links">
-                            <a href="https://sanevideo.com">Get SaneVideo &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="bundle-section" aria-label="SaneApps Everything Bundle">
-            <div class="container">
-                <div class="bundle-card reveal">
-                    <div>
-                        <div class="bundle-icons">
-                            <img src="icons/saneclip-icon.png" alt="SaneClip" width="58" height="58" loading="lazy" decoding="async"><img src="icons/saneclick-icon.png" alt="SaneClick" width="58" height="58" loading="lazy" decoding="async"><img src="icons/sanehosts-icon.png" alt="SaneHosts" width="58" height="58" loading="lazy" decoding="async">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2m-4 4 3 3m-6 0 2.5 2.5"/></svg>
-                        </div>
-                        <h2>Save $9.98 on three Mac apps</h2>
-                        <p>One key unlocks Pro in SaneClip, SaneClick and SaneHosts.</p>
-                        <div class="bundle-actions">
-                            <a class="bundle-button" href="https://go.saneapps.com/buy/bundle?ref=saneapps-home">Get the bundle</a>
-                            <a class="bundle-link" href="/bundle">See what is included &rarr;</a>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="bundle-price">$34.99</div>
-                        <p>One-time purchase. No subscription.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Free on iPhone, iPad and the web -->
-        <section class="apps-section" aria-label="Free apps and sites">
-            <div class="container">
-                <h2 class="section-title reveal">Free on iPhone, iPad and the web</h2>
-                <div class="apps-grid">
-                    <!-- SaneScan -->
-                    <div class="app-card featured reveal" onclick="window.location.href='https://sanescan.saneapps.com'">
-                        <div class="app-header">
-                            <picture><source srcset="https://sanescan.saneapps.com/assets/app-icon.webp?v=20261128" type="image/webp"><img src="https://sanescan.saneapps.com/assets/app-icon.png?v=20261128" alt="SaneScan" class="app-icon" width="56" height="56" loading="lazy" decoding="async"></picture>
-                            <span class="app-name">SaneScan</span>
-                            <span class="app-status live">Free to start</span>
-                        </div>
-                        <p class="app-desc">Turn receipts into searchable PDFs on iPhone or iPad. Includes 10 free scans a month.</p>
-                        <div class="app-links">
-                            <a href="https://sanescan.saneapps.com">Get SaneScan &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- Via Patrum -->
-                    <div class="app-card featured reveal" onclick="window.location.href='https://viapatrum.org'">
-                        <div class="app-header">
-                            <span class="app-name">Via Patrum</span>
-                            <span class="app-status live">Live</span>
-                        </div>
-                        <p class="app-desc">Read and listen to the Church Fathers in modern English on the web, iPhone and iPad.</p>
-                        <div class="app-links">
-                            <a href="https://viapatrum.org">Get Via Patrum &rarr;</a>
-                            <a href="https://www.youtube.com/@viapatrums" onclick="event.stopPropagation()">Watch on YouTube &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- SaneCite -->
-                    <div class="app-card featured reveal" onclick="window.location.href='https://sanecite.com'">
-                        <div class="app-header">
-                            <span class="app-name">SaneCite</span>
-                            <span class="app-status live">Live</span>
-                        </div>
-                        <p class="app-desc">Check citations against retraction records and explore the published methodology.</p>
-                        <div class="app-links">
-                            <a href="https://sanecite.com">Visit SaneCite &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="next" class="episode"><div class="pages">
-          <h2>One photo. Nine download buttons.</h2>
-          <p>Dave needed a JPEG. With SaneClick, he can convert his photo right in Finder.</p>
-          <div class="trail"><a href="https://saneclick.com/#dave">Watch Dave vs. the Maze</a><a href="#episodes">All Dave stories</a></div>
-          <h2 id="episodes">Dave’s stories</h2>
+                <div class="episode" id="next">
           <div class="trail"><a href="https://sanebar.com/#dave">SaneBar · The Feed</a>
 <a href="https://sanehosts.com/#dave">SaneHosts · The Pop-up Swarm</a>
 <a href="https://saneclip.com/#dave">SaneClip · The Overwrite</a>
@@ -839,7 +875,10 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
 <a href="https://sanevideo.com/#dave">SaneVideo · The Um</a>
 <a href="https://sanescan.saneapps.com/#dave">SaneScan · The Shoebox</a>
 </div>
-        </div></section>
+                </div>
+            </details>
+            <details>
+                <summary>Try the interactive Mac demos</summary>
         <div class="container"><div class="mac" id="mac">
                     <div class="mac-top" aria-hidden="true"><i></i><i></i><i></i><span>What's driving you mad?</span></div>
                     <div class="mac-body">
@@ -862,11 +901,13 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                         </div>
                         <div class="fix">
                             <div class="fix-text" id="fix-text"><div><strong>SaneClip</strong>Private clipboard history for your Mac.</div></div>
-                            <a id="fix-link" href="https://saneclip.com">Get SaneClip &rarr;</a>
+                            <a id="fix-link" href="https://saneclip.com">Explore SaneClip &rarr;</a>
                         </div>
                     </div>
                 </div><a class="btn btn-ghost" href="#story">Why I build them</a></div>
-
+            </details>
+            <details>
+                <summary>Why I built SaneApps</summary>
         <section id="story" aria-labelledby="story-title">
             <div class="container story">
                 <div>
@@ -880,79 +921,18 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                     </div>
                 </div>
                 <div class="stats reveal" style="--d: 0.15s">
-                    <div class="stat"><b data-n="8">8</b><span>apps and sites, all live</span></div>
                     <div class="stat"><b data-n="62">62</b><span>right-click actions in SaneClick</span></div>
                     <div class="stat"><b data-n="30">30</b><span>curated blocklists in SaneHosts</span></div>
-                    <div class="stat"><b data-n="0">0</b><span>subscriptions, on anything</span></div>
                 </div>
             </div>
         </section>
+            </details>
+        </div>
 
-
-        <section id="voices" aria-labelledby="voices-title">
-            <div class="container">
-                <h2 id="voices-title" class="reveal">What customers say</h2>
-            </div>
-            <div class="voices reveal" role="group" aria-label="What people say about SaneApps">
-                <div class="voices-track">
-                    <figure class="voice"><blockquote>"The app and setup are extremely polished and professional, the best on the market by far."</blockquote><figcaption><strong>Glenn C.</strong> by email</figcaption></figure>
-                    <figure class="voice"><blockquote>"We all appreciate your rapid attention to all these recent concerns."</blockquote><figcaption><strong>MartySkinner</strong> on GitHub</figcaption></figure>
-                    <figure class="voice"><blockquote>"Checkout was perfect and the app is nicely done and getting even better. Congrats on the great work."</blockquote><figcaption><strong>Steven B.</strong> by email</figcaption></figure>
-                    <figure class="voice"><blockquote>"That's why I love independent developers…"</blockquote><figcaption><strong>Martin S.</strong> by email</figcaption></figure>
-                    <figure class="voice"><blockquote>"I really think your app deserves much more recognition. I'm rooting for you!"</blockquote><figcaption><strong>@3ryooo</strong> on X</figcaption></figure>
-                    <figure class="voice"><blockquote>"Actually local and no telemetry is the only way to do this, cool, will check it."</blockquote><figcaption><strong>@manuotel</strong> on X</figcaption></figure>
-                    <figure class="voice"><blockquote>"This is awesome! Congrats man!"</blockquote><figcaption><strong>@dyoburon</strong> on X</figcaption></figure>
-                    <figure class="voice" aria-hidden="true"><blockquote>"The app and setup are extremely polished and professional, the best on the market by far."</blockquote><figcaption><strong>Glenn C.</strong> by email</figcaption></figure>
-                    <figure class="voice" aria-hidden="true"><blockquote>"We all appreciate your rapid attention to all these recent concerns."</blockquote><figcaption><strong>MartySkinner</strong> on GitHub</figcaption></figure>
-                    <figure class="voice" aria-hidden="true"><blockquote>"Checkout was perfect and the app is nicely done and getting even better. Congrats on the great work."</blockquote><figcaption><strong>Steven B.</strong> by email</figcaption></figure>
-                    <figure class="voice" aria-hidden="true"><blockquote>"That's why I love independent developers…"</blockquote><figcaption><strong>Martin S.</strong> by email</figcaption></figure>
-                    <figure class="voice" aria-hidden="true"><blockquote>"I really think your app deserves much more recognition. I'm rooting for you!"</blockquote><figcaption><strong>@3ryooo</strong> on X</figcaption></figure>
-                    <figure class="voice" aria-hidden="true"><blockquote>"Actually local and no telemetry is the only way to do this, cool, will check it."</blockquote><figcaption><strong>@manuotel</strong> on X</figcaption></figure>
-                    <figure class="voice" aria-hidden="true"><blockquote>"This is awesome! Congrats man!"</blockquote><figcaption><strong>@dyoburon</strong> on X</figcaption></figure>
-                </div>
-            </div>
-            <div class="container">
-                <p class="fine reveal">Most of these also appear on <a href="https://saneclick.com">saneclick.com</a>, <a href="https://sanehosts.com">sanehosts.com</a>, <a href="https://sanesales.com">sanesales.com</a> and <a href="https://sanebar.com">sanebar.com</a>.</p>
-            </div>
-        </section>
-
-        <section class="tools-section">
-            <div class="container">
-                <h2 class="section-title reveal">Side Tools</h2>
-                <p class="section-subtitle reveal">More tools from the same workshop. Small, private, and each one built to fix a real problem.</p>
-                <div class="tools-grid">
-                    <div class="app-card reveal" onclick="trackCta('lanatax_open', { source: 'free_tools' }); window.location.href='https://tax.saneapps.com/?ref=saneapps'">
-                        <div class="app-header">
-                            <div class="app-icon" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #13202a 0%, #0b1118 100%); color: var(--accent); font-size: 1.35rem; font-weight: 700;">LT</div>
-                            <span class="app-name">LanaTax</span>
-                            <span class="app-status live">Free</span>
-                        </div>
-                        <p class="app-desc">Free Solana tax export tool. Runs in your browser, keeps wallet data on your device, and exports CSV for Koinly or CoinLedger.</p>
-                        <div class="app-links">
-                            <a href="https://tax.saneapps.com/?ref=saneapps">Open LanaTax &rarr;</a>
-                        </div>
-                    </div>
-                    <div class="app-card reveal" onclick="trackCta('license_kit_open', { source: 'side_tools' }); window.location.href='/license-kit/'">
-                        <div class="app-header">
-                            <div class="app-icon" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #13202a 0%, #0b1118 100%); color: var(--accent); font-size: 1.35rem; font-weight: 700;">LK</div>
-                            <span class="app-name">License Kit</span>
-                            <span class="app-status live">For developers</span>
-                        </div>
-                        <p class="app-desc">Move existing Lemon Squeezy keys to a license server you run on Cloudflare. $79 once.</p>
-                        <div class="app-links">
-                            <a href="/license-kit/">See the License Kit &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <section class="faq-section" id="faq">
-            <div class="container">
-                <h2 class="section-title reveal">Common Questions</h2>
+        <details class="container extras" id="faq">
+            <summary>Common questions</summary>
                 <div class="faq-grid reveal">
-                    <details class="faq-item" open>
+                    <details class="faq-item">
                         <summary><h3>How do I know you're not collecting data?</h3></summary>
                         <p>Your files and app content stay on your device. Some apps send anonymous counts, such as whether a license was activated, and this site uses anonymous Cloudflare analytics. The <a href="/privacy">privacy policy</a> lists both. Every app's code is on <a href="https://github.com/sane-apps">GitHub</a>, so you can check.</p>
                     </details>
@@ -965,61 +945,15 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                         <p>Yes. Clone the repo, open it in Xcode and build. SaneClip, SaneClick, SaneHosts and SaneVideo use the PolyForm Shield license; SaneSales and SaneScan use the MIT license. The signed download is there for convenience and supports development.</p>
                     </details>
                     <details class="faq-item">
-                        <summary><h3>What happens after I pay with crypto?</h3></summary>
-                        <p>Send your payment, then email <a href="mailto:hi@saneapps.com">hi@saneapps.com</a> with the transaction ID or screenshot and the app you want. I verify it and reply with your download details.</p>
+                        <summary><h3>Can I buy an app with crypto?</h3></summary>
+                        <p>If Stripe shows Crypto at checkout, select it there and follow the payment instructions.</p>
                     </details>
                     <details class="faq-item">
                         <summary><h3>Who's behind this?</h3></summary>
                         <p>One indie developer. No VC funding. No board of directors. No acquisition plans. Just software that works because someone cares enough to maintain it.</p>
                     </details>
                 </div>
-            </div>
-        </section>
-
-
-        <section class="support-section">
-        <details class="container" style="text-align:center"><summary style="cursor:pointer;padding:14px">Support the project</summary>
-            <div class="container">
-                <a href="https://github.com/sponsors/MrSaneApps" class="sponsor-button">
-                    <svg stroke="#5CE8FF" stroke-width="1.5" height="16" viewBox="0 0 24 24" width="16" fill="#5CE8FF" aria-hidden="true">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                    </svg>
-                    Sponsor on GitHub
-                </a>
-
-                <div class="crypto-section">
-                    <p style="color: var(--text-dim); margin: 32px 0 16px; font-size: 0.9rem;">Or donate with crypto:</p>
-                    <div class="crypto-grid">
-                        <div class="crypto-item" onclick="copyToClipboard(this, '3Go9nJu3dj2qaa4EAYXrTsTf5AnhcrPQke', 'BTC')">
-                            <span class="crypto-label">BTC</span>
-                            <code class="crypto-addr">3Go9nJu3dj2qaa4EAYXrTsTf5AnhcrPQke</code>
-                        </div>
-                        <div class="crypto-item" onclick="copyToClipboard(this, '0x026668feA51c27F0803055B8c0d881ac2F1e7C3e', 'ETH')">
-                            <span class="crypto-label">ETH</span>
-                            <code class="crypto-addr">0x026668feA51c27F0803055B8c0d881ac2F1e7C3e</code>
-                        </div>
-                        <div class="crypto-item" onclick="copyToClipboard(this, 'FBvU83GUmwEYk3HMwZh3GBorGvrVVWSPb8VLCKeLiWZZ', 'SOL')">
-                            <span class="crypto-label">SOL</span>
-                            <code class="crypto-addr">FBvU83GUmwEYk3HMwZh3GBorGvrVVWSPb8VLCKeLiWZZ</code>
-                        </div>
-                    </div>
-                    <p style="color: var(--accent); font-size: 0.85rem; margin-top: 12px;">Click to copy</p>
-                    <div class="crypto-how">
-                        <strong>How it works:</strong>
-                        <ol>
-                            <li>Send your preferred amount to any address above</li>
-                            <li>Email <a href="mailto:hi@saneapps.com">hi@saneapps.com</a> with your transaction ID or screenshot</li>
-                            <li>Include which app you want so I can reply with the right download details</li>
-                        </ol>
-                    </div>
-                    <details class="crypto-faq">
-                        <summary>FAQ: is crypto only for donations?</summary>
-                        <p>No. You can use crypto for support donations or app purchases. Include the app name in your email so I can process it correctly.</p>
-                    </details>
-                </div>
-            </div>
         </details>
-        </section>
 
         <script>
         const APP_ID = 'saneapps';
@@ -1035,21 +969,24 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
             window.dispatchEvent(new CustomEvent('saneapps:cta', { detail }));
         }
 
-        function copyToClipboard(el, text, asset) {
-            navigator.clipboard.writeText(text);
-            const items = document.querySelectorAll('.crypto-item');
-            items.forEach(i => i.style.opacity = '0.5');
-            el.style.opacity = '1';
-            trackCta('crypto_copy', { asset: asset || 'UNKNOWN' });
-            setTimeout(() => items.forEach(i => i.style.opacity = '1'), 1500);
-        }
-
         // Mobile Nav Toggle
         function toggleMobileNav() {
             var nav = document.getElementById('mobileNav');
             nav.classList.toggle('open');
             document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
         }
+        </script>
+        <script>
+            function revealExtra() {
+                const target = document.getElementById(location.hash.slice(1));
+                const panel = target?.closest('details');
+                if (panel) {
+                    panel.open = true;
+                    target.scrollIntoView();
+                }
+            }
+            window.addEventListener('hashchange', revealExtra);
+            revealExtra();
         </script>
     </main>
 
@@ -1064,7 +1001,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                 <a href="/privacy">Privacy</a>
                 <a href="https://github.com/sane-apps">GitHub</a>
                 <a href="mailto:hi@saneapps.com">Contact</a>
-                <a href="https://github.com/sponsors/MrSaneApps">Sponsor</a>
+                <a href="https://github.com/sponsors/MrSaneApps">Support development</a>
             </div>
             <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 16px;">Made with ❤️ in America by Mr. Sane &middot; &copy; 2026 SaneApps</p>
             <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 12px;">"Built for a Sound Mind" &middot; <a href="https://saneapps.com" style="color: var(--text-dim);">saneapps.com</a></p>
@@ -1140,18 +1077,18 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
       var bars = [38, 52, 44, 66, 58, 82, 96].map(function (h, i) { return '<i style="--h:' + h + '%;--t:' + (0.9 + i * 0.09).toFixed(2) + 's"></i>'; }).join('');
       var SCENES = {
         clip: {
-          app: 'SaneClip', line: 'Private clipboard history for your Mac.', href: 'https://saneclip.com', cta: 'Get SaneClip',
+          app: 'SaneClip', line: 'Private clipboard history for your Mac.', href: 'https://saneclip.com', cta: 'Explore SaneClip',
           html: null
         },
         hosts: {
-          app: 'SaneHosts', line: 'Blocks ads and trackers in every app.', href: 'https://sanehosts.com', cta: 'Get SaneHosts',
+          app: 'SaneHosts', line: 'Blocks ads and trackers in every app.', href: 'https://sanehosts.com', cta: 'Explore SaneHosts',
           html: '<p class="sc-cap">Your apps keep calling ad and tracker servers.</p><ul class="hosts">' +
             ['ads.example.com', 'tracker.example.net', 'pixel.example.org', 'telemetry.example.io'].map(function (d, i) {
               return '<li class="pop" style="--t:' + (0.2 + i * 0.35).toFixed(2) + 's"><code style="--t:' + (0.2 + i * 0.35).toFixed(2) + 's">' + d + '</code><span style="--t:' + (0.2 + i * 0.35).toFixed(2) + 's">Blocked</span></li>';
             }).join('') + '</ul><p class="sc-done pop" style="--t:2.3s">Blocked in every app on your Mac.</p>'
         },
         click: {
-          app: 'SaneClick', line: '62 right-click actions for Finder.', href: 'https://saneclick.com', cta: 'Get SaneClick',
+          app: 'SaneClick', line: '62 right-click actions for Finder.', href: 'https://saneclick.com', cta: 'Explore SaneClick',
           html: '<p class="sc-cap">Right-click a file. Now it does something.</p><div class="finder"><div class="file pop" style="--t:0.15s"><svg viewBox="0 0 50 62" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h26l12 12v44H6z"/><path d="M32 3v12h12"/><path d="m13 46 9-11 7 8 4-5 6 8z" fill="currentColor" stroke="none"/></svg>holiday.png</div><ul class="menu pop" style="--t:0.6s">' +
             ['Resize Image', 'Convert File', 'Copy Path', 'Open in Terminal', 'Run Script'].map(function (m, i) {
               return '<li' + (i === 1 ? ' class="pick" style="--t:2s"' : ' style="--t:' + (1 + i * 0.16).toFixed(2) + 's"') + '>' + m + '</li>';
@@ -1210,7 +1147,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
     })();
     </script>
 <!-- conversion pass 12 Dec 2026: sticky call to action (see SaneProcess outputs/conversion-pass-20261212) -->
-<div class="sane-sticky-cta" id="sane-sticky-cta" role="region" aria-label="Get SaneApps Bundle" aria-hidden="true">
+<div class="sane-sticky-cta" id="sane-sticky-cta" role="region" aria-label="Buy SaneApps Bundle" aria-hidden="true">
   <div class="sane-sticky-cta__text"><strong>SaneApps Bundle</strong> <span>SaneClip, SaneClick and SaneHosts for $34.99 once.</span></div>
   <div class="sane-sticky-cta__actions"><a class="sane-sticky-cta__btn" href="https://go.saneapps.com/buy/bundle?ref=saneapps-sticky">Buy bundle · $34.99</a></div>
 </div>
