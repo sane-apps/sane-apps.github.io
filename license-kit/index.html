@@ -336,7 +336,7 @@
         @media (max-width: 940px) {
             nav a:not(.pill) { display: none; }
             .hero { padding-top: 118px; }
-            .hero-grid, .steps, .proof-grid, .two, .quotes { grid-template-columns: 1fr; }
+            .hero-grid, .steps, .proof-grid, .two, .quotes { grid-template-columns: minmax(0, 1fr); }
             .app { transform: none; }
             .paths, .promise { grid-template-columns: 1fr; }
             .path, .path + .path { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line-soft); }

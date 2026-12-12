@@ -352,7 +352,7 @@
 
         /* App cards: they lift, glow where you point, and the icon wakes up */
         .apps-section { padding: 36px 0; }
-        .apps-section.first { padding-top: 72px; }
+        .apps-section.first { padding-top: 36px; }
         .section-title { margin-bottom: 24px; }
         .apps-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
         .apps-grid .app-card { grid-column: span 2; }
@@ -476,7 +476,7 @@
             .sustainability-card { padding: 28px 22px; }
             section { padding: 52px 0; }
             .apps-section { padding: 26px 0; }
-            .apps-section.first { padding-top: 52px; }
+            .apps-section.first { padding-top: 26px; }
         }
         @media (max-width: 520px) {
             .chips button { font-size: 0.82rem; padding: 0 12px; }
@@ -503,36 +503,31 @@
 section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c59;font:18px/28px system-ui,sans-serif;text-align:left;scroll-margin-top:76px}
 .episode .pages {max-width:1160px;margin:auto}
 .episode h2 {font:700 32px/38px system-ui,sans-serif;letter-spacing:-.03em;color:#1e2c59;margin:0 0 24px}
-.episode ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
-.episode li {border-radius:16px;overflow:hidden;background:white;margin:0;padding:0}
-.episode figure {margin:0;display:block}
-.episode figcaption {padding:16px;color:#1e2c59;font:16px/24px system-ui,sans-serif;text-align:left;margin:0}
-.episode .scene {display:flex;align-items:end;justify-content:center;min-height:0;contain:size;aspect-ratio:4/3;background:linear-gradient(#eef2f8 74%,#dce5f0 74%);padding-bottom:7%;position:relative;border:1px solid #dce5f0;border-radius:16px}
-.episode .scene img {min-width:0;object-fit:contain;width:auto;height:88%;max-width:none;margin:0;border:0;box-shadow:none}
-.episode .scene .cat {height:38%}
-.episode .scene .prop {width:36%;height:auto;align-self:center;transform:rotate(7deg)}
-.episode li:nth-child(2) {background:#0c0d22}
-.episode li:nth-child(2) figcaption {color:#eef2f8}
-.episode li:nth-child(2) .scene {background:radial-gradient(ellipse at 63% 60%,#522764,#0c0d22 72%);border:0}
-.episode .scene .guest {width:54%;height:auto;align-self:center}
-.episode li:last-child .guest {width:18%;align-self:end}
 .episode .trail {display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}
 .episode a {display:inline-flex;align-items:center;min-height:44px;color:#1e2c59;text-decoration:underline;text-underline-offset:4px;font:600 16px/22px system-ui,sans-serif}
-.episode a:focus-visible,.desk-scene:focus-visible {outline:3px solid #1e2c59;outline-offset:3px}
-.desk-scene {display:block;width:100%;height:auto;border-radius:16px}
+.episode a:focus-visible {outline:3px solid #1e2c59;outline-offset:3px}
 @media(max-width:799px){
  section.episode {padding:40px 16px}
- .episode ol {grid-template-columns:1fr}
 }
 </style><style>
 #top {background:#0c0d22;color:#eef2f8;font-family:system-ui,sans-serif}
-#top .hero-grid {grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;max-width:1208px}
+#top .hero-grid {grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 24px;max-width:1208px}
 #top h1 {font:700 clamp(36px,5vw,64px)/1.06 system-ui,sans-serif;letter-spacing:-.045em}
 #top .tagline {font:18px/28px system-ui,sans-serif;margin:20px 0}
 #top .btn {font:600 16px/22px system-ui,sans-serif;min-height:44px}
-#top .btn-main {background:#ff7a66;color:#0c0d22}
+#top .btn-main {background:#ff7a66;color:#0c0d22;box-shadow:none}
 #mac {scroll-margin-top:96px}
-#top .cta-row {flex-wrap:wrap}
+#top .cta-row {gap:10px}
+#top .demo-link {grid-column:2;grid-row:1 / 3}
+#top .trust-badges {align-self:start}
+#top .hero-copy {align-self:end}
+#top .demo-link {display:block;border-radius:16px;overflow:hidden;background:#1e2c59;color:#fff;text-decoration:none}
+#top .demo-link {position:relative}
+.demo-link video {display:block;width:100%;height:auto;aspect-ratio:16/9}
+.demo-caption:not([hidden]) {display:flex;position:absolute;inset:0;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(12,13,34,.52);color:white;border:0;font:700 clamp(16px,2vw,26px)/1.3 system-ui;cursor:pointer}
+.demo-caption span {display:grid;place-items:center;padding-left:4px;background:#62f8ff;color:#0c0d22;border-radius:50%;width:clamp(52px,6vw,84px);aspect-ratio:1}
+.demo-caption:hover span {background:white}
+.demo-caption:focus-visible {outline:3px solid white;outline-offset:-5px}
 #mac {max-width:660px;margin:56px auto}
 #episodes {scroll-margin-top:90px}
 #episodes a {min-height:44px}
@@ -541,7 +536,17 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
 #episodes a {display:flex}
 #top a:focus-visible {outline:3px solid white;outline-offset:4px}
 @media(max-width:1100px){header nav {gap:12px} header nav a {font-size:14px}}
-@media(max-width:799px){#top .hero-grid {grid-template-columns:1fr;padding:0 16px}}
+@media(max-width:940px){
+    #top {padding:96px 0 28px}
+    #top .hero-grid {grid-template-columns:minmax(0,1fr);padding:0 16px;max-width:692px;row-gap:20px}
+    #top .demo-link {grid-column:1;grid-row:2}
+    #top .tagline {max-width:none;margin:14px 0}
+    #top .btn {padding:0 14px}
+    #top .cta-row {margin:0}
+    #top .trust-badges {grid-row:3;gap:6px}
+    #top .trust-badges > * {font-size:13px;padding:5px 9px}
+    .demo-caption {font-size:15px}
+}
 </style></head>
 <body>
     <script>document.documentElement.classList.add('js');</script>
@@ -591,46 +596,49 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
 
     <main>
         <section class="hero" id="top">
-            <div class="container hero-grid">
-                <div>
-                    <h1>Dave lost his love letter.</h1>
-                    <p class="tagline">He copied a reminder over it. SaneClip saved both.</p>
-                    <p class="tagline">Find an earlier copy, block trackers or turn a receipt into a searchable PDF. Pick a job for your Mac, iPhone or iPad.</p>
+            <div class="container hero-grid" id="dave">
+                <div class="hero-copy">
+                    <h1>Dave opened YouTube for one video.</h1>
+                    <p class="tagline">The Feed had other plans. SaneBar hides Shorts in Safari so you can watch what you came for.</p>
                     <div class="cta-row">
                         <a class="btn btn-main" href="#mac">Find my app</a>
-                        <a class="btn btn-ghost" href="#dave">See how Dave gets it back</a>
-                    </div>
-                    <div class="trust-badges">
-                        <a href="/privacy" style="color: inherit; text-decoration: none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align: -2px; margin-right: 6px;"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>Privacy by design</a>
-                        <span>No subscription</span>
-                        <span>Actively maintained</span>
+                        <a class="btn btn-ghost" href="#apps">Browse all apps</a>
                     </div>
                 </div>
-
-                <img class="desk-scene" src="assets/story/desk-960.webp" srcset="assets/story/desk-480.webp 480w, assets/story/desk-960.webp 960w, assets/story/desk-1600.webp 1600w" sizes="(max-width:799px) 100vw, 660px" width="1600" height="900" alt="Dave settles in at his laptop while Mr. Sane naps beside him.">
+                <div class="demo-link">
+                    <video id="feed-film" width="1920" height="1080" playsinline preload="none" controls
+                        poster="assets/dave-vs-the-feed-ch1-poster-16x9.webp" aria-label="Dave vs the Feed, a SaneBar short film">
+                        <source src="https://sanebar.com/videos/dave-vs-the-feed-ch1-b-16x9.mp4" type="video/mp4">
+                    </video>
+                    <button type="button" class="demo-caption" hidden aria-controls="feed-film">
+                        <span aria-hidden="true">▶</span> Does this seem familiar?
+                    </button>
+                    <script>
+                        (() => {
+                            const film = document.getElementById('feed-film');
+                            const cover = film.nextElementSibling;
+                            function showCover() {
+                                film.controls = false;
+                                cover.hidden = false;
+                            }
+                            showCover();
+                            cover.addEventListener('click', () => {
+                                cover.hidden = true;
+                                film.controls = true;
+                                film.play().catch(showCover);
+                            });
+                            film.addEventListener('ended', showCover);
+                        })();
+                    </script>
+                </div>
+                <div class="trust-badges">
+                    <a href="/privacy" style="color: inherit; text-decoration: none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align: -2px; margin-right: 6px;"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>Privacy by design</a>
+                    <span>No subscription</span>
+                    <span>Actively maintained</span>
+                </div>
             </div>
         </section>
 
-        <!-- Social Proof -->
-        <section class="episode" id="dave" aria-labelledby="dave-title">
-    <div class="pages">
-      <h2 id="dave-title">Dave vs the Overwrite</h2>
-      <ol role="list">
-        <li><figure><div class="scene" role="img" aria-label="An envelope with a heart seal."><img class="" src="assets/story/dave-keen.webp" width="258" height="524" alt="Dave, keen" loading="lazy" decoding="async"><svg class="prop" aria-hidden="true" viewBox="0 0 160 160" fill="#ab55cd" stroke="#301940" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#fff" d="M12 42h136v84H12z"/><path fill="#dce5f0" d="M12 42l68 53 68-53Z"/><path fill="#ff7a66" d="M80 107C25 72 72 56 80 78c12-22 54-6 0 29Z"/></svg></div><figcaption>Dave copied a love letter.</figcaption></figure></li>
-        <li><figure><div class="scene" role="img" aria-label="A paper-fringed goat chews the letter."><img class="" src="assets/story/dave-hypno.webp" width="219" height="524" alt="Dave, hypnotised" loading="lazy" decoding="async"><svg class="guest" aria-hidden="true" viewBox="0 0 160 160" fill="#ab55cd" stroke="#301940" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#efeafa" d="M51 57Q17 15 59 8q-8 23 12 32M94 42q18-13 10-34 40 15 8 50"/>
- <path d="M43 55L7 43q5 36 34 34l5 29 23 17 7 24 9-9 10 8 5-27q24-10 21-43 24 0 31-30l-32 8q-31-39-77 1Z"/>
- <path fill="#ff6fd8" d="M39 56Q61 20 117 49l-3 21-16-20-19 11-8-12-13 12-5-8Z"/>
- <path fill="white" d="M85 104l62 9-11 37-55-24Z"/><path d="M102 115l28 9m-33-2 24 10"/><g fill="#fff4ef"><ellipse cx="56" cy="76" rx="14" ry="11"/><ellipse cx="86" cy="72" rx="13" ry="10"/><circle cx="108" cy="85" r="9"/></g>
- <path d="M55 78v3m29-8v3m21 10v1M40 69l28 5m5-5 25-7M61 106q12-15 29-4" fill="none"/></svg></div><figcaption>Then he copied a bin reminder from the council. “My darling, please put me out by six on Thursday.”</figcaption></figure></li>
-        <li><figure><div class="scene" role="img" aria-label="Mr. Sane raises a paw beside Dave. The goat sulks at their feet."><img class="" src="assets/story/dave-calm.webp" width="219" height="524" alt="Dave, calm again" loading="lazy" decoding="async"><img class="cat" src="assets/story/mr-sane-paw.webp" width="364" height="381" alt="Mr. Sane in his gold monocle" loading="lazy" decoding="async"><svg class="guest" aria-hidden="true" viewBox="0 0 160 160" fill="#ab55cd" stroke="#301940" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#efeafa" d="M51 57Q17 15 59 8q-8 23 12 32M94 42q18-13 10-34 40 15 8 50"/>
- <path d="M43 55L7 43q5 36 34 34l5 29 23 17 7 24 9-9 10 8 5-27q24-10 21-43 24 0 31-30l-32 8q-31-39-77 1Z"/>
- <path fill="#ff6fd8" d="M39 56Q61 20 117 49l-3 21-16-20-19 11-8-12-13 12-5-8Z"/>
- <path fill="white" d="M85 104l62 9-11 37-55-24Z"/><path d="M102 115l28 9m-33-2 24 10"/><g fill="#fff4ef"><ellipse cx="56" cy="76" rx="14" ry="11"/><ellipse cx="86" cy="72" rx="13" ry="10"/><circle cx="108" cy="85" r="9"/></g>
- <path d="M55 78v3m29-8v3m21 10v1M40 69l28 5m5-5 25-7M61 106q12-15 29-4" fill="none"/></svg></div><figcaption>SaneClip kept both. Dave found the letter and pasted it back.</figcaption></figure></li>
-      </ol>
-      <div class="trail"><a href="https://saneclip.com/#dave">See SaneClip</a></div>
-    </div>
-  </section>
         <section class="apps-section first" id="apps">
             <div class="container">
                 <p class="eyebrow reveal"><span class="part">2</span>The apps</p>
