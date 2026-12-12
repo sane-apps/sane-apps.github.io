@@ -547,6 +547,12 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
     #top .trust-badges > * {font-size:13px;padding:5px 9px}
     .demo-caption {font-size:15px}
 }
+@media(max-width:600px) and (orientation:portrait){
+    #top .demo-link{width:min(100%,40svh);margin:auto}
+    .demo-link video{aspect-ratio:9/16}
+    .demo-caption:not([hidden]){justify-content:flex-start;padding:18px 6px;gap:6px;background:linear-gradient(#071329cf,transparent 32%)}
+    .demo-caption span{width:44px}
+}
 </style></head>
 <body>
     <script>document.documentElement.classList.add('js');</script>
@@ -608,7 +614,8 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
                 <div class="demo-link">
                     <video id="feed-film" width="1920" height="1080" playsinline preload="none" controls
                         poster="assets/dave-vs-the-feed-ch1-poster-16x9.webp" aria-label="Dave vs the Feed, a SaneBar short film">
-                        <source src="https://sanebar.com/videos/dave-vs-the-feed-ch1-b-16x9.mp4" type="video/mp4">
+                        <source media="(max-width:600px) and (orientation:portrait)" src="https://sanebar.com/videos/dave-vs-the-feed-ch1-c-9x16.mp4" type="video/mp4">
+                        <source src="https://sanebar.com/videos/dave-vs-the-feed-ch1-c-16x9.mp4" type="video/mp4">
                     </video>
                     <button type="button" class="demo-caption" hidden aria-controls="feed-film">
                         <span aria-hidden="true">▶</span> Does this seem familiar?
@@ -617,7 +624,12 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
                         (() => {
                             const film = document.getElementById('feed-film');
                             const cover = film.nextElementSibling;
+                            const tall = matchMedia(film.querySelector('source').media);
+                            tall.addEventListener('change', () => {
+                                if (!cover.hidden) { film.load(); showCover(); }
+                            });
                             function showCover() {
+                                film.poster = 'assets/dave-vs-the-feed-ch1-poster-' + (tall.matches ? 'c-9x16' : '16x9') + '.webp';
                                 film.controls = false;
                                 cover.hidden = false;
                             }
@@ -625,6 +637,7 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
                             cover.addEventListener('click', () => {
                                 cover.hidden = true;
                                 film.controls = true;
+                                film.muted = false;
                                 film.play().catch(showCover);
                             });
                             film.addEventListener('ended', showCover);
@@ -767,9 +780,9 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
         </section>
 
         <section id="next" class="episode"><div class="pages">
-          <h2>Dave knows exactly where the file is.</h2>
-          <p>Take the second Final after the old New Folder. If you reach Definitely Final, you’ve gone too far.</p>
-          <div class="trail"><a href="https://saneclick.com/#dave">See Copy Path in SaneClick</a><a href="#episodes">All Dave stories</a></div>
+          <h2>One photo. Nine download buttons.</h2>
+          <p>Dave needed a JPEG. With SaneClick, he can convert his photo right in Finder.</p>
+          <div class="trail"><a href="https://saneclick.com/#dave">Watch Dave vs. the Maze</a><a href="#episodes">All Dave stories</a></div>
           <h2 id="episodes">Dave’s stories</h2>
           <div class="trail"><a href="https://saneclip.com/#dave">SaneClip · The Overwrite</a>
 <a href="https://saneclick.com/#dave">SaneClick · The Maze</a>
