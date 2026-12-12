@@ -526,6 +526,7 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
 .demo-link video {display:block;width:100%;height:auto;aspect-ratio:16/9}
 .demo-caption:not([hidden]) {display:flex;position:absolute;inset:0;width:100%;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:4%;gap:6px;background:linear-gradient(transparent 32%,rgba(9,16,36,.8));text-shadow:0 2px 5px #000;color:white;border:0;font:700 clamp(16px,2vw,26px)/1.3 system-ui;cursor:pointer}
 .demo-caption span {display:grid;place-items:center;padding-left:4px;background:#62f8ff;color:#0c0d22;border-radius:50%;width:clamp(52px,6vw,84px);aspect-ratio:1}
+.demo-caption strong{font-weight:inherit}
 .demo-caption:hover span {background:white}
 .demo-caption:focus-visible {outline:3px solid white;outline-offset:-5px}
 #mac {max-width:660px;margin:56px auto}
@@ -550,9 +551,9 @@ section.episode {padding:72px 24px;margin:0 auto;background:#eef2f8;color:#1e2c5
 @media(max-width:600px) and (orientation:portrait){
     #top .demo-link{width:min(100%,40svh);margin:auto}
     .demo-link video{aspect-ratio:9/16}
-    .demo-caption:not([hidden]){justify-content:flex-start;padding:18px 6px;gap:6px;background:linear-gradient(#071329cf,transparent 32%)}
-    .demo-caption span{width:44px}
-    .demo-caption:not([hidden]){flex-direction:row;font-size:15px;padding:14px 6px;justify-content:center;align-items:flex-start;line-height:44px;background:linear-gradient(#071329f0,transparent 26%)}
+    .demo-caption:not([hidden]){flex-direction:row;align-items:flex-start;justify-content:center;font-size:clamp(13px,3.9vw,16px);line-height:44px;padding:5px 4px 0;gap:6px;background:linear-gradient(#071329f5 3%,transparent 20%)}
+    .demo-caption span{width:44px;flex-shrink:0}
+    .demo-caption strong{display:grid;align-items:center;min-height:44px;font-weight:700;line-height:1.25}
     #top h1{font-size:clamp(32px,9.6vw,44px)}
     #top .tagline{font-size:17px;line-height:1.38}
     #top .cta-row{gap:8px}
@@ -644,12 +645,12 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                 </div>
                 <div class="demo-link">
                     <video id="sane-film" width="1920" height="1080" playsinline preload="none" controls
-                        poster="films/f097e9e7ab/16x9.jpg" aria-label="Why Mr. Sane built seven apps for Dave and Grace, narrated by Mr. Sane with captions">
-                        <source media="(max-width:600px) and (orientation:portrait)" src="films/f097e9e7ab/9x16.mp4" type="video/mp4">
-                        <source src="films/f097e9e7ab/16x9.mp4" type="video/mp4">
+                        poster="films/dd1bbadc6a/16x9.jpg" aria-label="Why Mr. Sane built seven apps for Dave and Grace, narrated by Mr. Sane with captions">
+                        <source media="(max-width:600px) and (orientation:portrait)" src="films/dd1bbadc6a/9x16.mp4" type="video/mp4">
+                        <source src="films/dd1bbadc6a/16x9.mp4" type="video/mp4">
                     </video>
                     <button type="button" class="demo-caption" hidden aria-controls="sane-film">
-                        <span aria-hidden="true">▶</span> Does this seem familiar?<small>1:35</small>
+                        <span aria-hidden="true">▶</span> <strong>Does this seem familiar?</strong><small>1:30</small>
                     </button>
                     <script>
                         (() => {
@@ -660,7 +661,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                                 if (!cover.hidden) { film.load(); showCover(); }
                             });
                             function showCover() {
-                                film.poster = 'films/f097e9e7ab/' + (tall.matches ? '9x16' : '16x9') + '.jpg';
+                                film.poster = 'films/dd1bbadc6a/' + (tall.matches ? '9x16' : '16x9') + '.jpg';
                                 film.controls = false;
                                 cover.hidden = false;
                             }
@@ -681,11 +682,11 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                     <span>Actively maintained</span>
                 </div>
                 <details class="film-script"><summary>Read Mr. Sane’s story</summary>
-                        <p>I'm Mr. Sane. Developer. These are my humans, Dave and Grace. They need feeding twice a day. So, apparently, did their software. Subscriptions that bill them monthly for nothing. Apps that watch over their shoulders. I was not having it. So I built my own. One at a time.</p>
-                        <p>Dave opened one video. The feed kept him until two. SaneBar hides YouTube Shorts in Safari, and tracks nothing. Dave visited a recipe. Forty things visited Dave. SaneHosts blocks ads and trackers across his Mac.</p>
+                        <p>I'm Mr. Sane. These are my humans, Dave and Grace. They need feeding twice a day. So, apparently, did their software. Monthly subscriptions. Apps that watch over their shoulders. So I built my own.</p>
+                        <p>Dave opened one video. The feed kept him until two. SaneBar hides Shorts, and tracks nothing. Dave visited a recipe. Forty things visited Dave. SaneHosts blocks ads and trackers.</p>
                         <p>Dave copied a link, then a bin reminder. SaneClip remembered the link. Grace needed one JPEG. Nine download buttons later, I built SaneClick. Now she converts it in Finder.</p>
-                        <p>Three dashboards to learn one number. SaneSales puts Stripe, Gumroad and Lemon Squeezy in one app, and SaneApps never sees the numbers. Sixty-one ums in one tutorial. SaneVideo cuts the long pauses, on the Mac, and uploads nothing. A shoebox of receipts. SaneScan reads them on the phone, and Dave searches the exported PDF for the toaster.</p>
-                        <p>Clip, Click and Hosts come as one bundle. $34.99, once. Grace has stopped asking about subscriptions. Dave has stopped looking over his shoulder. They're good humans. Mostly. No subscriptions. No spying.</p>
+                        <p>Three dashboards. SaneSales puts Stripe, Gumroad and Lemon Squeezy in one app. Sixty-one ums. SaneVideo cuts the pauses, and uploads nothing. SaneScan reads receipts on the phone. Dave searches the PDF for the toaster.</p>
+                        <p>Grace has stopped asking about subscriptions. They can finally focus on the important things. A little higher, Grace. There. Good humans. Clip, Click and Hosts. One bundle, $34.99, once. No subscriptions. No spying.</p>
                     </details>
             </div>
         </section>
