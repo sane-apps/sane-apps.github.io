@@ -1,6 +1,6 @@
 # SaneApps
 
-> SaneApps makes small, privacy-first apps for Mac, iPhone and iPad, built by one independent developer ("Mr. Sane"). Apps are on-device by default, have no subscriptions, and publish their source code on GitHub. SaneClip, SaneClick, SaneHosts and SaneVideo use the PolyForm Shield license; SaneSales and SaneScan use the MIT license. The paid Mac apps (SaneClip, SaneClick, SaneHosts) include every feature free for 14 days, then a one-time purchase.
+> SaneApps makes small, privacy-first apps for Mac, iPhone and iPad, built by one independent developer ("Mr. Sane"). Apps are on-device by default, have no subscriptions, and publish their source code on GitHub. SaneBar, SaneClip, SaneClick, SaneHosts and SaneVideo use the PolyForm Shield license; SaneSales and SaneScan use the MIT license. The paid Mac apps (SaneClip, SaneClick, SaneHosts) include every feature free for 14 days, then a one-time purchase.
 
 ## Mac apps
 - SaneClip: private clipboard manager with Touch ID lock, AES-256 encrypted history, OCR capture, snippets and a free iPhone companion. $14.99 once after a 14-day trial. https://saneclip.com/ (guides: https://saneclip.com/guides, llms.txt: https://saneclip.com/llms.txt)
@@ -9,6 +9,9 @@
 - SaneSales: free revenue tracker (MIT) for indie sellers on Lemon Squeezy, Gumroad and Stripe; Mac, iPhone, iPad, Apple Watch. https://sanesales.com/ (guides: https://sanesales.com/guides)
 - SaneVideo: free Mac screen and camera recorder; one-click Clean Up cuts silences and filler words, plus captions, YouTube exports and vertical Shorts, made on the Mac. https://sanevideo.com/
 - SaneApps Everything Bundle: one license key that unlocks Pro in SaneClip, SaneClick and SaneHosts, $34.99 once. https://saneapps.com/bundle
+
+## Mac, iPhone and iPad
+- SaneBar: Safari extension that hides YouTube Shorts, Instagram and Facebook Reels, the X "For you" tab, and the Reddit and LinkedIn home feeds in Safari on Mac, iPhone and iPad. Kids Lock PIN and Focus Hours. $4.99 once on the App Store, one purchase for all three. https://sanebar.com/ (App Store: https://apps.apple.com/app/id6759464256)
 
 ## iPhone and iPad
 - SaneScan: free private document scanner (MIT) with local OCR and PDF export, no account. https://sanescan.saneapps.com/ (guides: https://sanescan.saneapps.com/guides)
