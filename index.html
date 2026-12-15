@@ -356,6 +356,8 @@
         .app-card:hover::before { opacity: 1; }
         .app-header { position: relative; display: flex; align-items: center; gap: 14px; }
         .app-header picture { display: contents; }
+        /* 15 Dec 2026: let the status pill wrap to its own row on narrow cards instead of being clipped by the card edge (owner report 14 Dec: FREE cut off on SaneSales, SaneVideo, SaneScan at 4 columns). */
+        .app-header { flex-wrap: wrap; row-gap: 8px; min-width: 0; } .app-name { min-width: 0; } .app-status { flex-shrink: 0; }
         .app-icon { width: 56px; height: 56px; border-radius: 14px; flex: none; transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
         .app-card:hover .app-icon { transform: scale(1.14) rotate(-6deg); }
         .app-name { font-size: 1.32rem; font-weight: 700; }
@@ -643,6 +645,7 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
                     <p class="tagline">Find copied text, convert photos or block trackers.</p>
                     <div class="cta-row">
                         <a class="btn btn-main" href="#apps">Browse apps</a>
+                        <a class="btn btn-ghost" href="#dave">Watch Dave’s story</a>
                     </div>
                 </div>
             </div>
@@ -760,6 +763,63 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
             </div>
         </section>
 
+        <!-- 15 Dec 2026: Dave film and episodes moved up under the grid and opened (owner 14 Dec: "Where's dave?") -->
+        <div class="container extras">
+            <details id="dave" open>
+                <summary id="episodes">Watch Dave’s stories</summary>
+                <div class="demo-link">
+                    <video id="sane-film" width="1920" height="1080" playsinline preload="none" controls
+                        poster="films/7273345b25/16x9.jpg" aria-label="Why Mr. Sane built seven apps for Dave and Grace, narrated by Mr. Sane with captions">
+                        <source media="(max-width:600px) and (orientation:portrait)" src="films/7273345b25/9x16.mp4" type="video/mp4">
+                        <source src="films/7273345b25/16x9.mp4" type="video/mp4">
+                    </video>
+                    <button type="button" class="demo-caption" hidden aria-controls="sane-film">
+                        <span aria-hidden="true">▶</span> <strong>Does this seem familiar?</strong><small>1:26</small>
+                    </button>
+                    <script>
+                        (() => {
+                            const film = document.getElementById('sane-film');
+                            const cover = film.nextElementSibling;
+                            const tall = matchMedia(film.querySelector('source').media);
+                            tall.addEventListener('change', () => {
+                                if (!cover.hidden) { film.load(); showCover(); }
+                            });
+                            function showCover() {
+                                film.poster = 'films/7273345b25/' + (tall.matches ? '9x16' : '16x9') + '.jpg';
+                                film.controls = false;
+                                cover.hidden = false;
+                            }
+                            showCover();
+                            cover.addEventListener('click', () => {
+                                cover.hidden = true;
+                                film.controls = true;
+                                film.muted = false;
+                                film.play().catch(showCover);
+                            });
+                            film.addEventListener('ended', showCover);
+                        })();
+                    </script>
+                </div>
+                <details class="film-script"><summary>Read Mr. Sane’s story</summary>
+                        <p>I'm Mr. Sane, and these are my humans, Dave and Grace. They need feeding twice a day. It turns out their software did too. Every app wanted a monthly subscription, and half of them were watching over their shoulders. So I built my own.</p>
+                        <p>One night Dave opened a single video, and the feed kept him up until two. SaneBar hides the Shorts, and it tracks nothing. Then he visited a recipe, and forty trackers came along with it. SaneHosts blocks the ads and trackers before they load.</p>
+                        <p>Dave copied a link, then copied a bin reminder right over it. SaneClip remembers both. Grace needed one JPEG and had to get past nine download buttons to find it. So I built SaneClick, and now she converts files right in Finder.</p>
+                        <p>Dave was juggling three sales dashboards. SaneSales puts Stripe, Gumroad and Lemon Squeezy in one app. His last video had sixty-one ums. SaneVideo cuts the pauses, and it never uploads a thing. SaneScan reads receipts on his phone, so now Dave can search the PDF for that toaster.</p>
+                        <p>Grace has stopped asking about subscriptions, and they can finally focus on the important things. A little higher, Grace. There. Good humans. SaneClip, SaneClick and SaneHosts come in one bundle for $34.99, paid once. No subscriptions, and no spying.</p>
+                    </details>
+                <div class="episode" id="next">
+          <div class="trail"><a href="https://sanebar.com/#dave">SaneBar · The Feed</a>
+<a href="https://sanehosts.com/#dave">SaneHosts · The Pop-up Swarm</a>
+<a href="https://saneclip.com/#dave">SaneClip · The Overwrite</a>
+<a href="https://saneclick.com/#dave">SaneClick · The Maze</a>
+<a href="https://sanesales.com/#dave">SaneSales · The Tab Stack</a>
+<a href="https://sanevideo.com/#dave">SaneVideo · The Um</a>
+<a href="https://sanescan.saneapps.com/#dave">SaneScan · The Shoebox</a>
+</div>
+                </div>
+            </details>
+        </div>
+
         <section class="bundle-section" aria-label="SaneApps Everything Bundle">
             <div class="container">
                 <div class="bundle-card reveal">
@@ -830,59 +890,6 @@ header nav a {display:inline-flex;align-items:center;min-height:32px}
 
 
 
-            </details>
-            <details id="dave">
-                <summary id="episodes">Watch Dave’s stories</summary>
-                <div class="demo-link">
-                    <video id="sane-film" width="1920" height="1080" playsinline preload="none" controls
-                        poster="films/7273345b25/16x9.jpg" aria-label="Why Mr. Sane built seven apps for Dave and Grace, narrated by Mr. Sane with captions">
-                        <source media="(max-width:600px) and (orientation:portrait)" src="films/7273345b25/9x16.mp4" type="video/mp4">
-                        <source src="films/7273345b25/16x9.mp4" type="video/mp4">
-                    </video>
-                    <button type="button" class="demo-caption" hidden aria-controls="sane-film">
-                        <span aria-hidden="true">▶</span> <strong>Does this seem familiar?</strong><small>1:26</small>
-                    </button>
-                    <script>
-                        (() => {
-                            const film = document.getElementById('sane-film');
-                            const cover = film.nextElementSibling;
-                            const tall = matchMedia(film.querySelector('source').media);
-                            tall.addEventListener('change', () => {
-                                if (!cover.hidden) { film.load(); showCover(); }
-                            });
-                            function showCover() {
-                                film.poster = 'films/7273345b25/' + (tall.matches ? '9x16' : '16x9') + '.jpg';
-                                film.controls = false;
-                                cover.hidden = false;
-                            }
-                            showCover();
-                            cover.addEventListener('click', () => {
-                                cover.hidden = true;
-                                film.controls = true;
-                                film.muted = false;
-                                film.play().catch(showCover);
-                            });
-                            film.addEventListener('ended', showCover);
-                        })();
-                    </script>
-                </div>
-                <details class="film-script"><summary>Read Mr. Sane’s story</summary>
-                        <p>I'm Mr. Sane, and these are my humans, Dave and Grace. They need feeding twice a day. It turns out their software did too. Every app wanted a monthly subscription, and half of them were watching over their shoulders. So I built my own.</p>
-                        <p>One night Dave opened a single video, and the feed kept him up until two. SaneBar hides the Shorts, and it tracks nothing. Then he visited a recipe, and forty trackers came along with it. SaneHosts blocks the ads and trackers before they load.</p>
-                        <p>Dave copied a link, then copied a bin reminder right over it. SaneClip remembers both. Grace needed one JPEG and had to get past nine download buttons to find it. So I built SaneClick, and now she converts files right in Finder.</p>
-                        <p>Dave was juggling three sales dashboards. SaneSales puts Stripe, Gumroad and Lemon Squeezy in one app. His last video had sixty-one ums. SaneVideo cuts the pauses, and it never uploads a thing. SaneScan reads receipts on his phone, so now Dave can search the PDF for that toaster.</p>
-                        <p>Grace has stopped asking about subscriptions, and they can finally focus on the important things. A little higher, Grace. There. Good humans. SaneClip, SaneClick and SaneHosts come in one bundle for $34.99, paid once. No subscriptions, and no spying.</p>
-                    </details>
-                <div class="episode" id="next">
-          <div class="trail"><a href="https://sanebar.com/#dave">SaneBar · The Feed</a>
-<a href="https://sanehosts.com/#dave">SaneHosts · The Pop-up Swarm</a>
-<a href="https://saneclip.com/#dave">SaneClip · The Overwrite</a>
-<a href="https://saneclick.com/#dave">SaneClick · The Maze</a>
-<a href="https://sanesales.com/#dave">SaneSales · The Tab Stack</a>
-<a href="https://sanevideo.com/#dave">SaneVideo · The Um</a>
-<a href="https://sanescan.saneapps.com/#dave">SaneScan · The Shoebox</a>
-</div>
-                </div>
             </details>
             <details>
                 <summary>Try the interactive Mac demos</summary>
