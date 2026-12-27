@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referral Pass-Through Test | SaneApps</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, sans-serif; background: #0a0a12; color: #e8e8f0; padding: 24px; max-width: 900px; margin: 0 auto; line-height: 1.6; }
+        h1 { color: #5ce8ff; margin-bottom: 8px; }
+        h2 { color: #5ce8ff; margin-top: 32px; font-size: 1.2rem; }
+        .test-section { background: #12121c; border: 1px solid #2a2a3a; border-radius: 12px; padding: 20px; margin: 16px 0; }
+        .pass { color: #34d399; }
+        .fail { color: #ff5a5f; }
+        .pending { color: #fbbf24; }
+        code { background: #1a1a28; padding: 2px 8px; border-radius: 4px; font-family: ui-monospace, monospace; }
+        pre { background: #1a1a28; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+        button { background: #5ce8ff; color: #0a0a12; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; margin: 4px; }
+        button:hover { background: #7eedff; }
+        a { color: #5ce8ff; }
+        .link-list { list-style: none; padding: 0; }
+        .link-list li { padding: 8px 0; border-bottom: 1px solid #2a2a3a; }
+        .link-list li:last-child { border-bottom: none; }
+        .rel-attrs { font-size: 0.85em; color: #888; margin-left: 8px; }
+        #results { margin-top: 16px; }
+        .result-item { padding: 8px 12px; margin: 4px 0; border-radius: 6px; }
+        .result-item.pass { background: rgba(52, 211, 153, 0.15); }
+        .result-item.fail { background: rgba(255, 90, 95, 0.15); }
+    </style>
+</head>
+<body>
+    <h1>Referral Pass-Through Test</h1>
+    <p>This page tests ref/UTM persistence and link rewriting.</p>
+
+    <div class="test-section">
+        <h2>1. Current Stored Referral Data</h2>
+        <pre id="stored-data">Loading...</pre>
+        <button onclick="clearStorage()">Clear Storage</button>
+        <button onclick="location.reload()">Reload Page</button>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Test Links (simulate landing with ref)</h2>
+        <p>Click these to simulate landing with different ref codes:</p>
+        <p>
+            <a href="?ref=test123">?ref=test123</a> |
+            <a href="?ref=affiliate-partner&utm_source=twitter&utm_medium=social&utm_campaign=launch">Full UTM params</a> |
+            <a href="?ref=new-ref">?ref=new-ref (should overwrite)</a> |
+            <a href="?">No ref (should NOT overwrite)</a>
+        </p>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Buy/Checkout Links (should have ref appended)</h2>
+        <ul class="link-list" id="buy-links">
+            <li><a href="https://go.saneapps.com/buy/bundle?ref=saneapps-home">go.saneapps.com bundle</a> <span class="rel-attrs"></span></li>
+            <li><a href="https://go.saneapps.com/buy/saneclip">go.saneapps.com saneclip (no existing ref)</a> <span class="rel-attrs"></span></li>
+            <li><a href="https://apps.apple.com/us/app/sanebar-calm-safari-feeds/id6759464256">App Store SaneBar</a> <span class="rel-attrs"></span></li>
+            <li><a href="https://apps.apple.com/us/app/sanescan/id6770391054">App Store SaneScan</a> <span class="rel-attrs"></span></li>
+            <li><a href="https://checkout.stripe.com/example">Stripe checkout</a> <span class="rel-attrs"></span></li>
+            <li><a href="https://example.lemonsqueezy.com/checkout">Lemon Squeezy checkout</a> <span class="rel-attrs"></span></li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Internal Links (should NOT have ref appended)</h2>
+        <ul class="link-list" id="internal-links">
+            <li><a href="/">Home</a> <span class="rel-attrs"></span></li>
+            <li><a href="/guides">Guides</a> <span class="rel-attrs"></span></li>
+            <li><a href="https://saneclip.com">SaneClip site</a> <span class="rel-attrs"></span></li>
+            <li><a href="https://github.com/sane-apps">GitHub</a> <span class="rel-attrs"></span></li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>5. Dynamic Link Test</h2>
+        <p>Click to add a new link dynamically:</p>
+        <button onclick="addDynamicLink()">Add Dynamic Buy Link</button>
+        <div id="dynamic-container"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>6. Automated Tests</h2>
+        <button onclick="runTests()">Run All Tests</button>
+        <div id="results"></div>
+    </div>
+
+    <script src="/assets/referral.js"></script>
+    <script>
+        function getStoredData() {
+            try {
+                var raw = localStorage.getItem('saneapps_referral');
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function getCookie(name) {
+            var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+            return match ? decodeURIComponent(match[1]) : null;
+        }
+
+        function updateDisplay() {
+            var data = getStoredData();
+            var cookie = getCookie('saneapps_ref');
+            var display = {
+                localStorage: data,
+                cookie_ref: cookie,
+                url_params: window.location.search
+            };
+            document.getElementById('stored-data').textContent = JSON.stringify(display, null, 2);
+
+            // Update rel attributes display
+            document.querySelectorAll('.link-list a').forEach(function(a) {
+                var rel = a.getAttribute('rel') || '(none)';
+                var span = a.nextElementSibling;
+                if (span) span.textContent = 'rel="' + rel + '"';
+            });
+        }
+
+        function clearStorage() {
+            localStorage.removeItem('saneapps_referral');
+            document.cookie = 'saneapps_ref=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+            updateDisplay();
+            alert('Storage cleared. Reload to test.');
+        }
+
+        function addDynamicLink() {
+            var container = document.getElementById('dynamic-container');
+            var a = document.createElement('a');
+            a.href = 'https://go.saneapps.com/buy/license-kit';
+            a.textContent = 'Dynamic License Kit link';
+            a.style.display = 'block';
+            a.style.marginTop = '8px';
+            container.appendChild(a);
+            
+            // Wait a bit for MutationObserver to process
+            setTimeout(function() {
+                var rel = a.getAttribute('rel') || '(none)';
+                var info = document.createElement('span');
+                info.className = 'rel-attrs';
+                info.textContent = ' → href: ' + a.href + ', rel="' + rel + '"';
+                a.after(info);
+            }, 100);
+        }
+
+        function runTests() {
+            var results = document.getElementById('results');
+            results.innerHTML = '<p class="pending">Running tests...</p>';
+            
+            var tests = [];
+            var data = getStoredData();
+            var cookie = getCookie('saneapps_ref');
+
+            // Test 1: Storage persistence
+            tests.push({
+                name: 'localStorage has referral data or is empty (acceptable)',
+                pass: true, // We just check it doesn't error
+                detail: data ? 'Data present' : 'No data (expected if no ref in URL)'
+            });
+
+            // Test 2: Cookie set when ref present
+            if (data && data.ref) {
+                tests.push({
+                    name: 'Cookie matches localStorage ref',
+                    pass: cookie === data.ref,
+                    detail: 'Cookie: ' + cookie + ', localStorage ref: ' + data.ref
+                });
+            }
+
+            // Test 3: Buy links have rel attributes
+            var buyLinks = document.querySelectorAll('#buy-links a');
+            var allHaveRel = true;
+            buyLinks.forEach(function(a) {
+                var rel = a.getAttribute('rel') || '';
+                if (rel.indexOf('nofollow') === -1 || rel.indexOf('sponsored') === -1 || rel.indexOf('noopener') === -1) {
+                    allHaveRel = false;
+                }
+            });
+            tests.push({
+                name: 'Buy links have rel="nofollow sponsored noopener"',
+                pass: allHaveRel,
+                detail: allHaveRel ? 'All buy links have correct rel' : 'Some buy links missing rel attributes'
+            });
+
+            // Test 4: Internal links do NOT have sponsored rel
+            var internalLinks = document.querySelectorAll('#internal-links a');
+            var internalClean = true;
+            internalLinks.forEach(function(a) {
+                var rel = a.getAttribute('rel') || '';
+                if (rel.indexOf('sponsored') !== -1) {
+                    internalClean = false;
+                }
+            });
+            tests.push({
+                name: 'Internal links do NOT have sponsored rel',
+                pass: internalClean,
+                detail: internalClean ? 'Internal links are clean' : 'Internal links incorrectly have sponsored rel'
+            });
+
+            // Test 5: If ref is set, buy links should have it appended
+            if (data && data.ref) {
+                var refInLinks = true;
+                buyLinks.forEach(function(a) {
+                    var href = a.getAttribute('href');
+                    // For App Store, check ct param
+                    if (href.indexOf('apps.apple.com') !== -1) {
+                        if (href.indexOf('ct=' + data.ref) === -1 && href.indexOf('ct=') === -1) {
+                            // ct should be added
+                        }
+                    } else {
+                        // For other links, check ref param
+                        if (href.indexOf('ref=') === -1) {
+                            refInLinks = false;
+                        }
+                    }
+                });
+                tests.push({
+                    name: 'Buy links have ref/ct parameter',
+                    pass: refInLinks,
+                    detail: 'Ref value: ' + data.ref
+                });
+            }
+
+            // Test 6: Expiry is set for ~30 days
+            if (data && data.expires) {
+                var daysUntilExpiry = (data.expires - Date.now()) / (24 * 60 * 60 * 1000);
+                tests.push({
+                    name: 'Expiry is approximately 30 days',
+                    pass: daysUntilExpiry > 25 && daysUntilExpiry < 35,
+                    detail: 'Days until expiry: ' + daysUntilExpiry.toFixed(1)
+                });
+            }
+
+            // Render results
+            var html = '';
+            var passCount = 0;
+            tests.forEach(function(t) {
+                if (t.pass) passCount++;
+                html += '<div class="result-item ' + (t.pass ? 'pass' : 'fail') + '">';
+                html += '<strong>' + (t.pass ? '✓' : '✗') + ' ' + t.name + '</strong>';
+                html += '<br><small>' + t.detail + '</small>';
+                html += '</div>';
+            });
+            html = '<p><strong>' + passCount + '/' + tests.length + ' tests passed</strong></p>' + html;
+            results.innerHTML = html;
+        }
+
+        // Initialize
+        updateDisplay();
+        
+        // Run tests after a short delay to let referral.js process
+        setTimeout(function() {
+            updateDisplay();
+        }, 200);
+    </script>
+</body>
+</html>

@@ -147,5 +147,6 @@ const checks=document.querySelectorAll('#test input');
 function recount(){document.querySelector('output').textContent=Array.from(checks).filter(c=>c.checked).length+' of '+checks.length+' checked'}
 checks.forEach(c=>c.addEventListener('change',recount));recount();
 </script>
+<script src="/assets/referral.js" defer></script>
 </body>
 </html>
