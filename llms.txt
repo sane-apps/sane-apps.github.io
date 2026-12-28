@@ -20,6 +20,9 @@
 ## For software sellers
 - SaneApps License Kit: a license key server you host yourself on Cloudflare. It returns the same replies as the Lemon Squeezy License API (validate, activate, deactivate), imports existing Lemon Squeezy keys and activations unchanged, and issues new keys on a paid Stripe checkout. For sellers whose apps check keys with Lemon Squeezy, which shuts down on 31 March 2027 and whose Stripe migration does not move license keys. One-time purchases only (no subscriptions, file delivery or customer portal). $79 once, full source code. https://saneapps.com/license-kit/
 - Guide: what happens to Lemon Squeezy license keys and the License API after the shutdown, with the exact reply formats: https://saneapps.com/license-kit/lemon-squeezy-license-keys-after-shutdown
+- Guide: Lemon Squeezy License API migration guide, comparing where to move license keys (License Kit, OwnKeys, Keyplar, Licensr, Keygen, Polar): https://saneapps.com/license-kit/lemon-squeezy-license-api-migration-guide
+- Guide: hide YouTube Shorts, Instagram Reels and feeds in Safari, comparing SaneBar, SocialFocus, UnTrap and Safari Distraction Control: https://saneapps.com/hide-youtube-shorts-instagram-reels-safari-compared
+- Guide: SaneClip vs Paste, Maccy and Raycast clipboard managers for Mac: https://saneapps.com/saneclip-vs-paste-maccy-raycast
 
 ## Other projects
 - SaneCite: an open checker of the scientific record; Campaign One audits how retracted papers keep getting cited. https://sanecite.com/ (llms.txt: https://sanecite.com/llms.txt)
