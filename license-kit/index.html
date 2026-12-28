@@ -435,6 +435,7 @@ section:not(.hero) {padding:26px 0}
                         <a class="btn btn-main" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-hero">Buy License Kit <span>$79</span></a>
                         <a class="btn btn-ghost" href="#how">See how it works</a>
                     </div>
+                        <span class="license-key-note" style="display:block;margin-top:8px;font-size:0.88rem;line-height:1.4;opacity:0.85;">License key emailed instantly</span>
                     <p class="small rv" style="--d: 0.3s">Pay once for the source code and setup guide. Your key and download arrive by email.</p>
                     <p class="small"><a href="/leaving-lemon-squeezy">Leaving Lemon Squeezy? Read the free migration guide →</a></p>
                 </div>
@@ -652,12 +653,96 @@ Saved in private/ls-export. Next: node tools/build-import.mjs
         </section>
         </details>
 
+        <section id="what-you-get" aria-labelledby="what-you-get-title">
+            <div class="wrap">
+                <p class="eyebrow rv">What you get</p>
+                <h2 id="what-you-get-title" class="rv">See the kit answer a license check</h2>
+                <p class="sub rv">After you buy, your key and the download arrive by email. The download is one zip, License Kit 1.0.0. It holds the server source code (<code>src/</code>), the database layout (<code>schema.sql</code>), the settings files, three tools to copy your keys out of Lemon Squeezy, load them, and compare replies, the test suite, <code>SETUP.md</code> with the steps in order, and the license terms.</p>
+                <p class="rv">Here is the kit answering two of the three questions your app asks: activate a key on one Mac, then check that key. These are real replies from the License Kit 1.0.0 zip, run on a local test database on 27 December 2026. The key, the product and the customer are made-up sample data.</p>
+                <div class="term rv" style="position: static;">
+                    <div class="app-top"><i></i><i></i><i></i><span>License Kit 1.0.0 &middot; sample replies</span></div>
+                    <pre style="min-height: 0; white-space: pre; overflow-x: auto;"><span class="p">POST</span> https://license.example.com/v1/licenses/activate
+{&quot;license_key&quot;: &quot;AAAAAAAA-0000-4000-8000-000000000006&quot;, &quot;instance_name&quot;: &quot;Buyer MacBook&quot;}
+
+<span class="ok">HTTP 200</span>
+{
+  &quot;activated&quot;: true,
+  &quot;error&quot;: null,
+  &quot;license_key&quot;: {
+    &quot;id&quot;: 101,
+    &quot;status&quot;: &quot;active&quot;,
+    &quot;key&quot;: &quot;AAAAAAAA-0000-4000-8000-000000000006&quot;,
+    &quot;activation_limit&quot;: 2,
+    &quot;activation_usage&quot;: 1,
+    &quot;created_at&quot;: &quot;2026-01-01T00:00:00.000000Z&quot;,
+    &quot;expires_at&quot;: null,
+    &quot;test_mode&quot;: false
+  },
+  &quot;instance&quot;: {
+    &quot;id&quot;: &quot;9933f6d4-bbd9-4df4-8a81-f07989eb9969&quot;,
+    &quot;name&quot;: &quot;Buyer MacBook&quot;,
+    &quot;created_at&quot;: &quot;2026-12-27T16:09:55.808000Z&quot;
+  },
+  &quot;meta&quot;: {
+    &quot;store_id&quot;: 777,
+    &quot;order_id&quot;: 9001,
+    &quot;order_item_id&quot;: 9101,
+    &quot;variant_id&quot;: 51,
+    &quot;variant_name&quot;: &quot;Default&quot;,
+    &quot;product_id&quot;: 41,
+    &quot;product_name&quot;: &quot;Acme Notes&quot;,
+    &quot;customer_id&quot;: 6001,
+    &quot;customer_name&quot;: &quot;Buyer One&quot;,
+    &quot;customer_email&quot;: &quot;buyer@example.test&quot;
+  }
+}
+
+<span class="p">POST</span> https://license.example.com/v1/licenses/validate
+{&quot;license_key&quot;: &quot;AAAAAAAA-0000-4000-8000-000000000006&quot;, &quot;instance_id&quot;: &quot;9933f6d4-bbd9-4df4-8a81-f07989eb9969&quot;}
+
+<span class="ok">HTTP 200</span>
+{
+  &quot;valid&quot;: true,
+  &quot;error&quot;: null,
+  &quot;license_key&quot;: {
+    &quot;id&quot;: 101,
+    &quot;status&quot;: &quot;active&quot;,
+    &quot;key&quot;: &quot;AAAAAAAA-0000-4000-8000-000000000006&quot;,
+    &quot;activation_limit&quot;: 2,
+    &quot;activation_usage&quot;: 1,
+    &quot;created_at&quot;: &quot;2026-01-01T00:00:00.000000Z&quot;,
+    &quot;expires_at&quot;: null,
+    &quot;test_mode&quot;: false
+  },
+  &quot;instance&quot;: {
+    &quot;id&quot;: &quot;9933f6d4-bbd9-4df4-8a81-f07989eb9969&quot;,
+    &quot;name&quot;: &quot;Buyer MacBook&quot;,
+    &quot;created_at&quot;: &quot;2026-12-27T16:09:55.808000Z&quot;
+  },
+  &quot;meta&quot;: {
+    &quot;store_id&quot;: 777,
+    &quot;order_id&quot;: 9001,
+    &quot;order_item_id&quot;: 9101,
+    &quot;variant_id&quot;: 51,
+    &quot;variant_name&quot;: &quot;Default&quot;,
+    &quot;product_id&quot;: 41,
+    &quot;product_name&quot;: &quot;Acme Notes&quot;,
+    &quot;customer_id&quot;: 6001,
+    &quot;customer_name&quot;: &quot;Buyer One&quot;,
+    &quot;customer_email&quot;: &quot;buyer@example.test&quot;
+  }
+}</pre>
+                </div>
+                <p class="fine rv">Your app sends the same requests it sends to Lemon Squeezy today. Only the web address changes. The third question, deactivate, uses the same paths and reply shape as Lemon Squeezy.</p>
+            </div>
+        </section>
+
         <section aria-label="Buy License Kit">
             <div class="wrap">
                 <div class="final rv">
                     <h2>Buy License Kit</h2>
                     <p class="sub"><span id="countdown-2">Lemon Squeezy shuts down on 31 March 2027.</span> $79 once. Your key and the download arrive by email within a minute.</p>
-                    <a class="btn btn-main" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-footer">Buy License Kit <span>$79</span></a>
+                    <a class="btn btn-main" href="https://go.saneapps.com/buy/license-kit?ref=license-kit-footer">Buy License Kit <span>$79</span></a><span class="license-key-note" style="display:block;margin-top:8px;font-size:0.88rem;line-height:1.4;opacity:0.85;">License key emailed instantly</span>
                     <p class="small" style="margin-top: 18px;">Questions before you buy? Write to me: <a href="mailto:hi@saneapps.com">hi@saneapps.com</a></p>
                 </div>
                 <p class="fine rv">Lemon Squeezy, Stripe, Cloudflare and Resend are names of their owners. SaneApps License Kit is not made, endorsed or supported by any of them. The kit is provided as it is, under the license terms included with it.</p>
