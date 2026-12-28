@@ -7,29 +7,26 @@
 (function() {
   'use strict';
 
+  var pageParams = {};
   var STORAGE_KEY = 'saneapps_referral';
   var EXPIRY_DAYS = 30;
   var COOKIE_NAME = 'saneapps_ref';
 
   var PARAMS = ['ref', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
-  // Domains/patterns for buy/checkout links that should get referral params
-  var BUY_PATTERNS = [
-    /^https?:\/\/go\.saneapps\.com\//i,
-    /^https?:\/\/apps\.apple\.com\//i,
-    /^https?:\/\/checkout\./i,
-    /^https?:\/\/buy\./i,
-    /^https?:\/\/[^\/]*lemonsqueezy\.com\//i,
-    /^https?:\/\/[^\/]*stripe\.com\//i
-  ];
+  var PAGE_REFS = new Set([
+    'saneapps-home', 'saneapps-sticky', 'bundle-page', 'bundle-footer',
+    'license-kit-nav', 'license-kit-hero', 'license-kit-footer', 'leaving-lemon-squeezy'
+  ]);
 
-  // Check if a URL is a buy/checkout link
   function isBuyLink(href) {
-    if (!href) return false;
-    for (var i = 0; i < BUY_PATTERNS.length; i++) {
-      if (BUY_PATTERNS[i].test(href)) return true;
+    try {
+      var url = new URL(href);
+      return url.protocol === 'https:' && (url.hostname === 'apps.apple.com' ||
+        (url.hostname === 'go.saneapps.com' && url.pathname.startsWith('/buy/')));
+    } catch (e) {
+      return false;
     }
-    return false;
   }
 
   // Get stored referral data
@@ -57,17 +54,22 @@
     } catch (e) {}
 
     // Also set first-party cookie as backup
-    if (data.ref) {
+    if (!data.ref) return;
+    try {
       var cookieExpires = new Date(expires).toUTCString();
       document.cookie = COOKIE_NAME + '=' + encodeURIComponent(data.ref) +
-        ';expires=' + cookieExpires + ';path=/;SameSite=Lax';
-    }
+        ';expires=' + cookieExpires + ';path=/;SameSite=Lax;Secure';
+    } catch (e) {}
   }
 
   // Read ref from cookie fallback
   function getRefFromCookie() {
-    var match = document.cookie.match(new RegExp('(?:^|; )' + COOKIE_NAME + '=([^;]*)'));
-    return match ? decodeURIComponent(match[1]) : null;
+    try {
+      var match = document.cookie.match(new RegExp('(?:^|; )' + COOKIE_NAME + '=([^;]*)'));
+      return match ? decodeURIComponent(match[1]) : null;
+    } catch (e) {
+      return null;
+    }
   }
 
   // Merge new params into stored, keeping non-empty values (last non-empty wins)
@@ -84,16 +86,9 @@
   // Parse URL params from current page
   function parseCurrentParams() {
     var params = {};
-    var search = window.location.search;
-    if (!search) return params;
-    var pairs = search.substring(1).split('&');
-    for (var i = 0; i < pairs.length; i++) {
-      var pair = pairs[i].split('=');
-      var key = decodeURIComponent(pair[0]);
-      if (PARAMS.indexOf(key) !== -1 && pair[1]) {
-        params[key] = decodeURIComponent(pair[1]);
-      }
-    }
+    new URLSearchParams(window.location.search).forEach(function(value, key) {
+      if (PARAMS.indexOf(key) !== -1 && value.trim()) params[key] = value.trim();
+    });
     return params;
   }
 
@@ -110,7 +105,7 @@
         if (data.ref && !url.searchParams.has('ct')) {
           url.searchParams.set('ct', data.ref);
         }
-        // Also add pt (provider token) and mt (media type) if not present
+        // Retain an existing media type.
         if (!url.searchParams.has('mt')) {
           url.searchParams.set('mt', '8');
         }
@@ -118,7 +113,10 @@
         // For other buy links, add ref and UTM params
         for (var i = 0; i < PARAMS.length; i++) {
           var key = PARAMS[i];
-          if (data[key] && !url.searchParams.has(key)) {
+          // The hub's buy links already have a page label as their default ref.
+          var pageDefault = key === 'ref' && url.hostname === 'go.saneapps.com' &&
+            PAGE_REFS.has(url.searchParams.get(key));
+          if (data[key] && (pageDefault || !url.searchParams.get(key))) {
             url.searchParams.set(key, data[key]);
           }
         }
@@ -135,25 +133,14 @@
     var href = link.getAttribute('href');
     if (!isBuyLink(href)) return;
 
-    var data = getStored();
-    if (!data || !Object.keys(data).some(function(k) { return PARAMS.indexOf(k) !== -1 && data[k]; })) {
-      // Try cookie fallback for ref
-      var cookieRef = getRefFromCookie();
-      if (cookieRef) {
-        data = data || {};
-        data.ref = cookieRef;
-      }
-    }
-
-    if (!data) return;
-
+    addRelAttributes(link);
+    var data = mergeParams(getStored(), pageParams);
+    if (!data.ref) data.ref = getRefFromCookie();
+    if (!PARAMS.some(function(key) { return data[key]; })) return;
     var newHref = addParamsToUrl(href, data);
     if (newHref !== href) {
       link.setAttribute('href', newHref);
     }
-
-    // Add rel attributes for paid/sponsored links
-    addRelAttributes(link);
   }
 
   // Add appropriate rel attributes to buy/affiliate links
@@ -185,7 +172,7 @@
   // Initialize on page load
   function init() {
     // Get current URL params
-    var newParams = parseCurrentParams();
+    pageParams = parseCurrentParams();
 
     // Get stored data
     var stored = getStored();
@@ -199,13 +186,10 @@
     }
 
     // Merge and save if we have new params
-    var hasNewParams = Object.keys(newParams).length > 0;
+    var hasNewParams = Object.keys(pageParams).length > 0;
     if (hasNewParams) {
-      var merged = mergeParams(stored, newParams);
+      var merged = mergeParams(stored, pageParams);
       save(merged);
-    } else if (stored && !stored.expires) {
-      // Re-save to refresh expiry
-      save(stored);
     }
 
     // Process existing links
