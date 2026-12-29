@@ -1,12 +1,11 @@
 # SaneApps
 
-> SaneApps makes small, privacy-first apps for Mac, iPhone and iPad, built by one independent developer ("Mr. Sane"). Apps are on-device by default, have no subscriptions, and publish their source code on GitHub. SaneBar, SaneClip, SaneClick, SaneHosts and SaneVideo use the PolyForm Shield license; SaneSales and SaneScan use the MIT license. The paid Mac apps (SaneClip, SaneClick, SaneHosts) include every feature free for 14 days, then a one-time purchase.
+> SaneApps makes small, privacy-first apps for Mac, iPhone and iPad, built by one independent developer ("Mr. Sane"). Apps are on-device by default, have no subscriptions, and publish their source code on GitHub. SaneBar, SaneClip, SaneClick, SaneHosts and SaneVideo use the PolyForm Shield license; SaneScan uses the MIT license. The paid Mac apps (SaneClip, SaneClick, SaneHosts) include every feature free for 14 days, then a one-time purchase.
 
 ## Mac apps
 - SaneClip: private clipboard manager with Touch ID lock, AES-256 encrypted history, OCR capture, snippets and a free iPhone companion. $14.99 once after a 14-day trial. https://saneclip.com/ (guides: https://saneclip.com/guides, llms.txt: https://saneclip.com/llms.txt)
 - SaneHosts: blocks ads and trackers in every app on a Mac through the hosts file. 30 curated blocklists, five protection levels, Allowed Sites, weekly list updates and an optional Touch ID Protection Lock (new in 1.1.27). $14.99 once after a 14-day trial. https://sanehosts.com/ (guides: https://sanehosts.com/guides)
-- SaneClick: 62 Finder right-click actions (OCR, image conversion, PDF merge, scripts). $14.99 once after a 14-day trial. https://saneclick.com/ (guides: https://saneclick.com/guides)
-- SaneSales: free revenue tracker (MIT) for indie sellers on Lemon Squeezy, Gumroad and Stripe; Mac, iPhone, iPad, Apple Watch. https://sanesales.com/ (guides: https://sanesales.com/guides)
+- SaneClick: 62 Finder right-click actions (OCR, image conversion, images to PDF, scripts). $14.99 once after a 14-day trial. https://saneclick.com/ (guides: https://saneclick.com/guides)
 - SaneVideo: free Mac screen and camera recorder; one-click Clean Up cuts silences and filler words, plus captions, YouTube exports and vertical Shorts, made on the Mac. https://sanevideo.com/
 - SaneApps Everything Bundle: one license key that unlocks Pro in SaneClip, SaneClick and SaneHosts, $34.99 once. https://saneapps.com/bundle
 
